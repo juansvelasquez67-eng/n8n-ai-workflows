@@ -20,8 +20,8 @@ def node(name, type_, version, pos, params=None, creds=None):
     return n
 
 
-def link(*names, kind="main", output_map=None):
-    """Chain nodes in order. output_map lets an IF node send its true/false branches."""
+def link(*names, kind="main"):
+    """Chain nodes in order on their first output. IF branches are wired explicitly."""
     conns = {}
     for a, b in zip(names, names[1:]):
         conns.setdefault(a, {}).setdefault(kind, [[]])[0].append({"node": b, "type": kind, "index": 0})
@@ -43,7 +43,8 @@ def workflow(name, nodes, connections, tags):
 
 
 ANTHROPIC = ("@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.3)
-MODEL = {"model": {"__rl": True, "mode": "id", "value": "claude-haiku-5-5"}, "options": {"temperature": 0.2}}
+# No sampling options: current Claude models reject non-default temperature/top_p/top_k.
+MODEL = {"model": {"__rl": True, "mode": "id", "value": "claude-haiku-5-5"}, "options": {}}
 
 
 def lead_intake():

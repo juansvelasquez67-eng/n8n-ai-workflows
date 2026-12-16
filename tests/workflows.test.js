@@ -21,6 +21,11 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
     assert.equal(triggers.length, 1);
     assert.equal(wf.active, false);
   });
+  test(`${file}: model nodes send no sampling options (rejected by current Claude models)`, () => {
+    for (const n of wf.nodes.filter(n => /lmChat/.test(n.type))) {
+      for (const k of ['temperature', 'topP', 'topK']) assert.ok(!(k in (n.parameters.options || {})), `${n.name} sets ${k}`);
+    }
+  });
   test(`${file}: ships no credentials or keys`, () => {
     for (const n of wf.nodes) for (const c of Object.values(n.credentials || {})) assert.equal(c.id, '');
     assert.doesNotMatch(raw, /sk-ant-|sk-[A-Za-z0-9]{20}|AIza|xox[bp]-/);

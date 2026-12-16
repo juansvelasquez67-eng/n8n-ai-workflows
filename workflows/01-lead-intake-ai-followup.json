@@ -114,9 +114,7 @@
           "mode": "id",
           "value": "claude-haiku-5-5"
         },
-        "options": {
-          "temperature": 0.2
-        }
+        "options": {}
       },
       "id": "83486e42-2194-5568-abce-5e7f7cb7c043",
       "name": "Claude",
