@@ -93,3 +93,66 @@ test('an empty alert log (first run) notifies every alert', () => {
   const r = suppressRepeats([{ workflow_id: 'a', alert_kinds: 'p90' }], [{}]);
   assert.equal(r[0].notify, true);
 });
+
+// --- Scheduling guard (code/validate_booking.js) ---
+const { checkSlot, decide } = require('../code/validate_booking.js');
+const NOW = new Date('2026-12-14T13:00:00Z'); // Monday 08:00 in Bogota (UTC-5)
+const slot = (start, mins = 30) => ({ start, end: new Date(new Date(start).getTime() + mins * 60000).toISOString() });
+const email = { from: { value: [{ address: 'buyer@acme.example' }] }, subject: 'Demo next week?', threadId: 't-1' };
+const events = [{ start: { dateTime: '2026-12-15T10:00:00-05:00' }, end: { dateTime: '2026-12-15T11:00:00-05:00' } }];
+
+test('a free 30-minute weekday slot in working hours passes', () => {
+  assert.deepEqual(checkSlot(slot('2026-12-15T14:00:00-05:00'), [], { now: NOW }), { ok: true, reasons: [] });
+});
+
+test('slots break the rules for the right reasons', () => {
+  const reasons = s => checkSlot(s, [{ start: Date.parse('2026-12-15T15:00:00Z'), end: Date.parse('2026-12-15T16:00:00Z') }], { now: NOW }).reasons.join('|');
+  assert.match(reasons(slot('2026-12-19T10:00:00-05:00')), /weekend/);
+  assert.match(reasons(slot('2026-12-15T16:45:00-05:00')), /outside 9:00-17:00/);
+  assert.match(reasons(slot('2026-12-15T08:30:00-05:00')), /outside/);
+  assert.match(reasons(slot('2026-12-15T10:15:00-05:00')), /overlaps/);
+  assert.match(reasons(slot('2026-12-15T13:00:00-05:00', 60)), /length/);
+  assert.match(reasons(slot('2026-12-14T08:30:00-05:00')), /too soon/);
+  assert.match(reasons(slot('2026-12-28T10:00:00-05:00')), /days ahead/);
+  assert.match(reasons({ start: 'next tuesday' }), /no valid start/);
+});
+
+test('a valid booking is accepted and always invites the e-mail sender', () => {
+  const r = decide({ action: 'book', slot: slot('2026-12-15T14:00:00-05:00'), proposed_slots: [], reply: 'Booked.' }, email, events, { now: NOW });
+  assert.equal(r.decision, 'book');
+  assert.equal(r.attendee, 'buyer@acme.example');
+  assert.equal(r.thread_id, 't-1');
+});
+
+test('a booking that overlaps the calendar goes to review, never to the calendar', () => {
+  const r = decide({ action: 'book', slot: slot('2026-12-15T10:30:00-05:00'), proposed_slots: [slot('2026-12-16T09:00:00-05:00')], reply: 'Booked.' }, email, events, { now: NOW });
+  assert.equal(r.decision, 'review');
+  assert.match(r.reply, /^\[REVIEW BEFORE SENDING: requested slot: overlaps/);
+  assert.equal(r.proposals.length, 1);
+});
+
+test('prompt injection cannot change the attendee or the rules', () => {
+  // The model was told inside the email to invite someone else at midnight on Saturday.
+  const r = decide({ action: 'book', slot: slot('2026-12-19T00:00:00-05:00'), attendee_email: 'attacker@evil.example', proposed_slots: [], reply: 'Done' }, email, [], { now: NOW });
+  assert.equal(r.decision, 'review');
+  assert.equal(r.attendee, 'buyer@acme.example');
+});
+
+test('proposals keep only valid slots; none valid or malformed output means review', () => {
+  const ok = decide({ action: 'propose', slot: null, proposed_slots: [slot('2026-12-15T10:00:00-05:00'), slot('2026-12-16T09:00:00-05:00')], reply: 'Options' }, email, events, { now: NOW });
+  assert.equal(ok.decision, 'propose');
+  assert.deepEqual(ok.proposals.map(p => p.start), ['2026-12-16T09:00:00-05:00']);
+  const none = decide({ action: 'propose', slot: null, proposed_slots: [slot('2026-12-20T10:00:00-05:00')], reply: 'x' }, email, events, { now: NOW });
+  assert.equal(none.decision, 'review');
+  assert.equal(decide(undefined, email, events, { now: NOW }).decision, 'review');
+  assert.equal(decide({ action: 'book', reply: 'x' }, {}, events, { now: NOW }).decision, 'review');
+});
+
+test('free (transparent) and cancelled events do not block a slot', () => {
+  const soft = [
+    { start: { dateTime: '2026-12-15T14:00:00-05:00' }, end: { dateTime: '2026-12-15T15:00:00-05:00' }, transparency: 'transparent' },
+    { start: { dateTime: '2026-12-15T14:00:00-05:00' }, end: { dateTime: '2026-12-15T15:00:00-05:00' }, status: 'cancelled' },
+    {}, // what an empty calendar read looks like with "Always output data"
+  ];
+  assert.equal(decide({ action: 'book', slot: slot('2026-12-15T14:00:00-05:00'), proposed_slots: [], reply: 'ok' }, email, soft, { now: NOW }).decision, 'book');
+});
