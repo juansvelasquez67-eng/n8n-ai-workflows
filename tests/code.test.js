@@ -1,7 +1,7 @@
 // Run: node --test tests/
 const test = require('node:test');
 const assert = require('node:assert');
-const { validateLead } = require('../code/validate_lead.js');
+const { validateLead, validateLeads } = require('../code/validate_lead.js');
 const { weeklyKpis, weekKey } = require('../code/weekly_kpis.js');
 const { supervise, suppressRepeats } = require('../code/supervisor_metrics.js');
 const deals = require('../sample-data/deals.json');
@@ -23,6 +23,15 @@ test('bad lead is rejected with reasons', () => {
   assert.equal(r.valid, false);
   assert.match(r.issues, /invalid email/);
   assert.match(r.issues, /missing name/);
+});
+
+test('the same e-mail twice in one batch: the copy is rejected with a reason', () => {
+  const r = validateLeads([
+    { email: 'Ana@NovaHealth.example', name: 'Ana' },
+    { email: 'bad', name: 'X' },
+    { email: 'ana@novahealth.example ', name: 'Ana again' },
+  ]);
+  assert.deepEqual(r.map(x => [x.valid, x.issues]), [[true, ''], [false, 'invalid email'], [false, 'duplicate in this batch']]);
 });
 
 test('weeks start on Monday', () => {

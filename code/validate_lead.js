@@ -21,8 +21,20 @@ function validateLead(raw) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { validateLead };
+// A batch can hold the same e-mail twice (n8n's Remove Duplicates node only remembers
+// *previous* executions), so later copies inside one batch are rejected here, visibly.
+function validateLeads(raws) {
+  const seen = new Set();
+  return raws.map(raw => {
+    const lead = validateLead(raw);
+    if (lead.valid && seen.has(lead.email)) return { ...lead, valid: false, issues: 'duplicate in this batch' };
+    if (lead.valid) seen.add(lead.email);
+    return lead;
+  });
+}
+
+if (typeof module !== 'undefined') module.exports = { validateLead, validateLeads };
 // n8n entry point
 if (typeof $input !== 'undefined') {
-  return $input.all().map(item => ({ json: validateLead(item.json.body || item.json) }));
+  return validateLeads($input.all().map(item => item.json.body || item.json)).map(json => ({ json }));
 }
