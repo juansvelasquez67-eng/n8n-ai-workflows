@@ -52,26 +52,33 @@ MODEL = {"model": {"__rl": True, "mode": "id", "value": "claude-haiku-5-5"}, "op
 
 def lead_intake():
     n = [
+        # Header Auth: the form backend must send the secret header, otherwise n8n answers 403.
         node("Web form webhook", "n8n-nodes-base.webhook", 2, [0, 300],
-             {"httpMethod": "POST", "path": "lead-intake", "responseMode": "onReceived"}),
+             {"httpMethod": "POST", "path": "lead-intake", "authentication": "headerAuth",
+              "responseMode": "onReceived", "options": {}},
+             {"httpHeaderAuth": "Webhook header auth"}),
         node("Validate lead", "n8n-nodes-base.code", 2, [220, 300], {"jsCode": CODE["validate_lead"]}),
         node("Is valid?", "n8n-nodes-base.if", 2.2, [440, 300], {"conditions": {
             "options": {"caseSensitive": True, "typeValidation": "strict", "version": 2}, "combinator": "and",
             "conditions": [{"leftValue": "={{ $json.valid }}", "rightValue": True,
                             "operator": {"type": "boolean", "operation": "true", "singleValue": True}}]}}),
-        node("Log to Leads sheet", "n8n-nodes-base.googleSheets", 4.5, [660, 200],
+        # n8n keeps the e-mails it has seen; a resubmitted form does not create a second row or draft.
+        node("Skip known e-mails", "n8n-nodes-base.removeDuplicates", 2, [660, 200],
+             {"operation": "removeItemsSeenInPreviousExecutions", "dedupeValue": "={{ $json.email }}",
+              "options": {}}),
+        node("Log to Leads sheet", "n8n-nodes-base.googleSheets", 4.5, [880, 200],
              {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
               "sheetName": {"__rl": True, "mode": "name", "value": "Leads"},
               "columns": {"mappingMode": "autoMapInputData", "value": {}}},
              {"googleSheetsOAuth2Api": "Google Sheets"}),
-        node("Draft follow-up", "@n8n/n8n-nodes-langchain.chainLlm", 1.5, [880, 200], {
+        node("Draft follow-up", "@n8n/n8n-nodes-langchain.chainLlm", 1.5, [1100, 200], {
             "promptType": "define",
             "text": "=Write a short, friendly first reply (max 90 words, English) to this inbound lead. "
                     "Thank them, answer only what they asked, propose two 30-minute slots this week, sign as the team. "
                     "Do not invent prices, features or promises.\n\nName: {{ $json.name }}\nCompany: {{ $json.company }}\n"
                     "Message: {{ $json.message }}"}),
-        node("Claude", *ANTHROPIC, [880, 420], MODEL, {"anthropicApi": "Anthropic"}),
-        node("Create Gmail draft for review", "n8n-nodes-base.gmail", 2.1, [1100, 200],
+        node("Claude", *ANTHROPIC, [1100, 420], MODEL, {"anthropicApi": "Anthropic"}),
+        node("Create Gmail draft for review", "n8n-nodes-base.gmail", 2.1, [1320, 200],
              {"resource": "draft", "subject": "=Re: your request, {{ $('Validate lead').item.json.name }}",
               "message": "={{ $json.text }}",
               "options": {"sendTo": "={{ $('Validate lead').item.json.email }}"}},
@@ -83,9 +90,9 @@ def lead_intake():
              {"googleSheetsOAuth2Api": "Google Sheets"}),
     ]
     c = merge(link("Web form webhook", "Validate lead", "Is valid?"),
-              {"Is valid?": {"main": [[{"node": "Log to Leads sheet", "type": "main", "index": 0}],
+              {"Is valid?": {"main": [[{"node": "Skip known e-mails", "type": "main", "index": 0}],
                                       [{"node": "Log rejected lead", "type": "main", "index": 0}]]}},
-              link("Log to Leads sheet", "Draft follow-up", "Create Gmail draft for review"),
+              link("Skip known e-mails", "Log to Leads sheet", "Draft follow-up", "Create Gmail draft for review"),
               {"Claude": {"ai_languageModel": [[{"node": "Draft follow-up", "type": "ai_languageModel", "index": 0}]]}})
     return workflow("Lead intake → validation → AI follow-up draft", n, c, ["lead-gen", "ai"])
 

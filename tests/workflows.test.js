@@ -26,6 +26,10 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
       for (const k of ['temperature', 'topP', 'topK']) assert.ok(!(k in (n.parameters.options || {})), `${n.name} sets ${k}`);
     }
   });
+  test(`${file}: webhooks are not open to the internet`, () => {
+    for (const n of wf.nodes.filter(n => n.type === 'n8n-nodes-base.webhook'))
+      assert.notEqual(n.parameters.authentication || 'none', 'none', `${n.name} has no authentication`);
+  });
   test(`${file}: ships no credentials or keys`, () => {
     for (const n of wf.nodes) for (const c of Object.values(n.credentials || {})) assert.equal(c.id, '');
     assert.doesNotMatch(raw, /sk-ant-|sk-[A-Za-z0-9]{20}|AIza|xox[bp]-/);
