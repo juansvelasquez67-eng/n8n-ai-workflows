@@ -1,0 +1,205 @@
+{
+  "name": "Weekly KPI digest (Sheets → KPIs → AI summary → email)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "5c0e1a53-d129-58e1-a732-825a32f828a4",
+      "name": "Every Monday 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "YOUR_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Deals"
+        },
+        "options": {}
+      },
+      "id": "cecf60e9-1329-5724-acb1-c15e61a9b3b2",
+      "name": "Read Deals sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node: week-over-week KPIs from a deals sheet (one row per deal).\n// Columns: created_at, stage (lead|meeting|proposal|won|lost), amount_usd, owner\nfunction weekKey(d) {\n  const t = new Date(d); const day = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - day);\n  return t.toISOString().slice(0, 10);\n}\n\nfunction weeklyKpis(rows, today) {\n  const thisWeek = weekKey(today);\n  const prev = new Date(thisWeek); prev.setUTCDate(prev.getUTCDate() - 7);\n  const lastWeek = prev.toISOString().slice(0, 10);\n  const agg = (wk) => {\n    const r = rows.filter(x => weekKey(x.created_at) === wk);\n    const won = r.filter(x => x.stage === 'won');\n    const meetings = r.filter(x => ['meeting', 'proposal', 'won', 'lost'].includes(x.stage));\n    return {\n      new_leads: r.length,\n      meetings: meetings.length,\n      won_deals: won.length,\n      won_usd: won.reduce((s, x) => s + Number(x.amount_usd || 0), 0),\n      lead_to_meeting: r.length ? +(meetings.length / r.length).toFixed(3) : 0,\n    };\n  };\n  const cur = agg(lastWeek); // report on the last full week\n  const before = (() => { const p = new Date(lastWeek); p.setUTCDate(p.getUTCDate() - 7); return agg(p.toISOString().slice(0, 10)); })();\n  const delta = {};\n  for (const k of Object.keys(cur)) delta[k] = before[k] ? +((cur[k] - before[k]) / before[k]).toFixed(3) : null;\n  return { week_start: lastWeek, current: cur, previous: before, change_pct: delta };\n}\n\nif (typeof module !== 'undefined') module.exports = { weeklyKpis, weekKey };\nif (typeof $input !== 'undefined') {\n  return [{ json: weeklyKpis($input.all().map(i => i.json), new Date()) }];\n}\n"
+      },
+      "id": "7edaf674-352c-5fba-96ae-a6445c99a0f8",
+      "name": "Compute weekly KPIs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You write a weekly pipeline digest for a sales leader. Use ONLY the numbers in this JSON; do not compute new ones. 3 bullets: what moved, the likely cause to check, one action. Max 120 words.\n\n{{ JSON.stringify($json) }}"
+      },
+      "id": "7da6d531-2bff-5240-844e-131111629881",
+      "name": "Write the digest",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-haiku-5-5"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "83486e42-2194-5568-abce-5e7f7cb7c043",
+      "name": "Claude",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        660,
+        520
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "",
+          "name": "Anthropic"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "you@example.com",
+        "subject": "=Pipeline digest, week of {{ $('Compute weekly KPIs').item.json.week_start }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "2a2adcea-83ef-5b48-83e9-cbdd171ce39f",
+      "name": "Email the digest",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday 8am": {
+      "main": [
+        [
+          {
+            "node": "Read Deals sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Deals sheet": {
+      "main": [
+        [
+          {
+            "node": "Compute weekly KPIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute weekly KPIs": {
+      "main": [
+        [
+          {
+            "node": "Write the digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the digest": {
+      "main": [
+        [
+          {
+            "node": "Email the digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write the digest",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "reporting"
+    },
+    {
+      "name": "ai"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

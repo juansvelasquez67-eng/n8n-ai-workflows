@@ -1,0 +1,284 @@
+{
+  "name": "Lead intake → validation → AI follow-up draft",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-intake",
+        "responseMode": "onReceived"
+      },
+      "id": "d4dcef05-edd5-55c7-8d7b-7a9f0946d976",
+      "name": "Web form webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node: normalize and validate an inbound lead from a web form.\n// Runs inside n8n (\"Run Once for All Items\") and is unit-tested with Node in tests/.\nconst FREE = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com'];\n\nfunction validateLead(raw) {\n  const email = String(raw.email || '').trim().toLowerCase();\n  const name = String(raw.name || '').trim().replace(/\\s+/g, ' ');\n  const company = String(raw.company || '').trim();\n  const issues = [];\n  if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) issues.push('invalid email');\n  if (!name) issues.push('missing name');\n  const domain = email.split('@')[1] || '';\n  return {\n    email, name, company,\n    message: String(raw.message || '').slice(0, 1000),\n    source: raw.source || 'web_form',\n    free_email: FREE.includes(domain),\n    received_at: raw.received_at || new Date().toISOString(),\n    valid: issues.length === 0,\n    issues: issues.join('; '),\n  };\n}\n\nif (typeof module !== 'undefined') module.exports = { validateLead };\n// n8n entry point\nif (typeof $input !== 'undefined') {\n  return $input.all().map(item => ({ json: validateLead(item.json.body || item.json) }));\n}\n"
+      },
+      "id": "c2d06505-0130-5efd-95cc-5930698bcc3d",
+      "name": "Validate lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "62d24bcd-4fa5-5772-8b8e-398b25166937",
+      "name": "Is valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "YOUR_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        }
+      },
+      "id": "05490245-e1b2-56c2-8676-2d2561d3cd71",
+      "name": "Log to Leads sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        200
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a short, friendly first reply (max 90 words, English) to this inbound lead. Thank them, answer only what they asked, propose two 30-minute slots this week, sign as the team. Do not invent prices, features or promises.\n\nName: {{ $json.name }}\nCompany: {{ $json.company }}\nMessage: {{ $json.message }}"
+      },
+      "id": "d782434a-65fd-5adb-8ffd-15cd11c6f26d",
+      "name": "Draft follow-up",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-haiku-5-5"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "83486e42-2194-5568-abce-5e7f7cb7c043",
+      "name": "Claude",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        880,
+        420
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "",
+          "name": "Anthropic"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: your request, {{ $('Validate lead').item.json.name }}",
+        "message": "={{ $json.text }}",
+        "options": {
+          "sendTo": "={{ $('Validate lead').item.json.email }}"
+        }
+      },
+      "id": "c0855e79-04fd-56bd-9090-c600ad446c64",
+      "name": "Create Gmail draft for review",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        200
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "YOUR_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Rejected"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        }
+      },
+      "id": "dda09838-bebd-5f9b-800e-75c951a8c745",
+      "name": "Log rejected lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        420
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Web form webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate lead": {
+      "main": [
+        [
+          {
+            "node": "Is valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is valid?": {
+      "main": [
+        [
+          {
+            "node": "Log to Leads sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log rejected lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log to Leads sheet": {
+      "main": [
+        [
+          {
+            "node": "Draft follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft follow-up": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail draft for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft follow-up",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "lead-gen"
+    },
+    {
+      "name": "ai"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

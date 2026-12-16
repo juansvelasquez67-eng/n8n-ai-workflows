@@ -1,0 +1,215 @@
+{
+  "name": "Supervisor: KPIs and alerts for all automations",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "aa54a097-b5c0-5e38-a38d-f9145ab3e321",
+      "name": "Every hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "execution",
+        "returnAll": true,
+        "filters": {},
+        "options": {
+          "activeWorkflows": true
+        }
+      },
+      "id": "2d0b1883-dfb3-53e0-8578-4bed6a0f0d97",
+      "name": "Get recent executions",
+      "type": "n8n-nodes-base.n8n",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "n8nApi": {
+          "id": "",
+          "name": "n8n API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node: health metrics for every workflow, from n8n's executions list.\n// Flags workflows whose failure rate or p90 duration crosses a threshold.\nfunction supervise(executions, { maxFailureRate = 0.1, maxP90Seconds = 120 } = {}) {\n  const by = {};\n  for (const e of executions) {\n    const k = e.workflowName || e.workflowId;\n    (by[k] ||= []).push(e);\n  }\n  return Object.entries(by).map(([workflow, list]) => {\n    const failed = list.filter(e => e.status === 'error' || e.status === 'crashed').length;\n    const secs = list.filter(e => e.stoppedAt).map(e => (new Date(e.stoppedAt) - new Date(e.startedAt)) / 1000).sort((a, b) => a - b);\n    const p90 = secs.length ? secs[Math.min(secs.length - 1, Math.floor(secs.length * 0.9))] : null;\n    const failureRate = +(failed / list.length).toFixed(3);\n    const alerts = [];\n    if (failureRate > maxFailureRate) alerts.push(`failure rate ${(failureRate * 100).toFixed(1)}%`);\n    if (p90 !== null && p90 > maxP90Seconds) alerts.push(`p90 duration ${p90.toFixed(0)}s`);\n    return { workflow, runs: list.length, failed, failure_rate: failureRate, p90_seconds: p90, alert: alerts.join('; ') };\n  }).sort((a, b) => b.failure_rate - a.failure_rate);\n}\n\nif (typeof module !== 'undefined') module.exports = { supervise };\nif (typeof $input !== 'undefined') {\n  return supervise($input.all().map(i => i.json)).map(r => ({ json: r }));\n}\n"
+      },
+      "id": "98cb3135-4074-5d9f-9e27-bcce4305b2c5",
+      "name": "Health metrics per workflow",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "YOUR_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Automation KPIs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        }
+      },
+      "id": "4be01c4b-20bd-5c63-aa73-decec9859456",
+      "name": "Append to KPI log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        200
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.alert }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "1cf11b51-a99b-5a55-b2ca-864ddb6584b5",
+      "name": "Any alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "you@example.com",
+        "subject": "=Automation alert: {{ $json.workflow }}",
+        "emailType": "text",
+        "message": "={{ $json.workflow }}: {{ $json.alert }} ({{ $json.runs }} runs, {{ $json.failed }} failed)",
+        "options": {}
+      },
+      "id": "a9833d11-ea27-55b5-9490-3739c5970526",
+      "name": "Alert owner",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        420
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every hour": {
+      "main": [
+        [
+          {
+            "node": "Get recent executions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get recent executions": {
+      "main": [
+        [
+          {
+            "node": "Health metrics per workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Health metrics per workflow": {
+      "main": [
+        [
+          {
+            "node": "Append to KPI log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Any alert?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any alert?": {
+      "main": [
+        [
+          {
+            "node": "Alert owner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "ops"
+    },
+    {
+      "name": "monitoring"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

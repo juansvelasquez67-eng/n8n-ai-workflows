@@ -1,0 +1,28 @@
+// Structural checks on every exported workflow: importable shape, no broken links, no secrets.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const dir = path.join(__dirname, '..', 'workflows');
+for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
+  const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+  const wf = JSON.parse(raw);
+  test(`${file}: every connection points to an existing node`, () => {
+    const names = new Set(wf.nodes.map(n => n.name));
+    for (const [from, kinds] of Object.entries(wf.connections)) {
+      assert.ok(names.has(from), `unknown source ${from}`);
+      for (const outputs of Object.values(kinds))
+        for (const branch of outputs) for (const c of branch) assert.ok(names.has(c.node), `unknown target ${c.node}`);
+    }
+  });
+  test(`${file}: has exactly one trigger and is inactive on import`, () => {
+    const triggers = wf.nodes.filter(n => /trigger|webhook/i.test(n.type) && !/Tool$/.test(n.type));
+    assert.equal(triggers.length, 1);
+    assert.equal(wf.active, false);
+  });
+  test(`${file}: ships no credentials or keys`, () => {
+    for (const n of wf.nodes) for (const c of Object.values(n.credentials || {})) assert.equal(c.id, '');
+    assert.doesNotMatch(raw, /sk-ant-|sk-[A-Za-z0-9]{20}|AIza|xox[bp]-/);
+  });
+}

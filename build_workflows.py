@@ -1,0 +1,189 @@
+"""Build the importable n8n workflow JSON files in workflows/.
+
+The JavaScript in code/ is the single source of truth: it is unit-tested with
+Node (tests/) and embedded into the Code nodes here, so what you import into n8n
+is exactly what was tested. Run: python build_workflows.py
+"""
+import json
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+CODE = {p.stem: p.read_text() for p in (ROOT / "code").glob("*.js")}
+
+
+def node(name, type_, version, pos, params=None, creds=None):
+    n = {"parameters": params or {}, "id": str(uuid.uuid5(uuid.NAMESPACE_URL, name + type_)),
+         "name": name, "type": type_, "typeVersion": version, "position": pos}
+    if creds:  # placeholders only: you pick your own credential after import
+        n["credentials"] = {k: {"id": "", "name": v} for k, v in creds.items()}
+    return n
+
+
+def link(*names, kind="main", output_map=None):
+    """Chain nodes in order. output_map lets an IF node send its true/false branches."""
+    conns = {}
+    for a, b in zip(names, names[1:]):
+        conns.setdefault(a, {}).setdefault(kind, [[]])[0].append({"node": b, "type": kind, "index": 0})
+    return conns
+
+
+def merge(*dicts):
+    out = {}
+    for d in dicts:
+        for k, v in d.items():
+            out.setdefault(k, {}).update(v)
+    return out
+
+
+def workflow(name, nodes, connections, tags):
+    return {"name": name, "nodes": nodes, "connections": connections, "active": False,
+            "settings": {"executionOrder": "v1"}, "tags": [{"name": t} for t in tags],
+            "meta": {"templateCredsSetupCompleted": False}}
+
+
+ANTHROPIC = ("@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.3)
+MODEL = {"model": {"__rl": True, "mode": "id", "value": "claude-haiku-5-5"}, "options": {"temperature": 0.2}}
+
+
+def lead_intake():
+    n = [
+        node("Web form webhook", "n8n-nodes-base.webhook", 2, [0, 300],
+             {"httpMethod": "POST", "path": "lead-intake", "responseMode": "onReceived"}),
+        node("Validate lead", "n8n-nodes-base.code", 2, [220, 300], {"jsCode": CODE["validate_lead"]}),
+        node("Is valid?", "n8n-nodes-base.if", 2.2, [440, 300], {"conditions": {
+            "options": {"caseSensitive": True, "typeValidation": "strict", "version": 2}, "combinator": "and",
+            "conditions": [{"leftValue": "={{ $json.valid }}", "rightValue": True,
+                            "operator": {"type": "boolean", "operation": "true", "singleValue": True}}]}}),
+        node("Log to Leads sheet", "n8n-nodes-base.googleSheets", 4.5, [660, 200],
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+              "sheetName": {"__rl": True, "mode": "name", "value": "Leads"},
+              "columns": {"mappingMode": "autoMapInputData", "value": {}}},
+             {"googleSheetsOAuth2Api": "Google Sheets"}),
+        node("Draft follow-up", "@n8n/n8n-nodes-langchain.chainLlm", 1.5, [880, 200], {
+            "promptType": "define",
+            "text": "=Write a short, friendly first reply (max 90 words, English) to this inbound lead. "
+                    "Thank them, answer only what they asked, propose two 30-minute slots this week, sign as the team. "
+                    "Do not invent prices, features or promises.\n\nName: {{ $json.name }}\nCompany: {{ $json.company }}\n"
+                    "Message: {{ $json.message }}"}),
+        node("Claude", *ANTHROPIC, [880, 420], MODEL, {"anthropicApi": "Anthropic"}),
+        node("Create Gmail draft for review", "n8n-nodes-base.gmail", 2.1, [1100, 200],
+             {"resource": "draft", "subject": "=Re: your request, {{ $('Validate lead').item.json.name }}",
+              "message": "={{ $json.text }}",
+              "options": {"sendTo": "={{ $('Validate lead').item.json.email }}"}},
+             {"gmailOAuth2": "Gmail"}),
+        node("Log rejected lead", "n8n-nodes-base.googleSheets", 4.5, [660, 420],
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+              "sheetName": {"__rl": True, "mode": "name", "value": "Rejected"},
+              "columns": {"mappingMode": "autoMapInputData", "value": {}}},
+             {"googleSheetsOAuth2Api": "Google Sheets"}),
+    ]
+    c = merge(link("Web form webhook", "Validate lead", "Is valid?"),
+              {"Is valid?": {"main": [[{"node": "Log to Leads sheet", "type": "main", "index": 0}],
+                                      [{"node": "Log rejected lead", "type": "main", "index": 0}]]}},
+              link("Log to Leads sheet", "Draft follow-up", "Create Gmail draft for review"),
+              {"Claude": {"ai_languageModel": [[{"node": "Draft follow-up", "type": "ai_languageModel", "index": 0}]]}})
+    return workflow("Lead intake → validation → AI follow-up draft", n, c, ["lead-gen", "ai"])
+
+
+def meeting_agent():
+    n = [
+        node("New email with meeting request", "n8n-nodes-base.gmailTrigger", 1.2, [0, 300],
+             {"pollTimes": {"item": [{"mode": "everyMinute"}]},
+              "filters": {"q": "subject:(meeting OR call OR demo) -from:me is:unread"}},
+             {"gmailOAuth2": "Gmail"}),
+        node("Scheduling agent", "@n8n/n8n-nodes-langchain.agent", 1.7, [260, 300], {
+            "promptType": "define",
+            "text": "=Email from {{ $json.from.value[0].address }}:\nSubject: {{ $json.subject }}\n{{ $json.text }}",
+            "options": {"systemMessage":
+                "You schedule 30-minute meetings. Working hours 9:00-17:00 America/Bogota, Mon-Fri. "
+                "1) Read the email and extract preferred days/times. 2) Use 'Check calendar' to find free slots "
+                "in the next 5 working days. 3) If a requested slot is free, book it with 'Book meeting' and invite "
+                "the sender. 4) Otherwise propose 3 free slots. Never double-book. Never book outside working hours. "
+                "Return only the reply email body."}}),
+        node("Claude", *ANTHROPIC, [140, 520], MODEL, {"anthropicApi": "Anthropic"}),
+        node("Conversation memory", "@n8n/n8n-nodes-langchain.memoryBufferWindow", 1.3, [280, 520],
+             {"sessionIdType": "customKey", "sessionKey": "={{ $json.threadId }}", "contextWindowLength": 6}),
+        node("Check calendar", "n8n-nodes-base.googleCalendarTool", 1.3, [420, 520],
+             {"operation": "getAll", "calendar": {"__rl": True, "mode": "id", "value": "primary"},
+              "returnAll": True, "timeMin": "={{ $fromAI('start', 'ISO start of the window') }}",
+              "timeMax": "={{ $fromAI('end', 'ISO end of the window') }}"},
+             {"googleCalendarOAuth2Api": "Google Calendar"}),
+        node("Book meeting", "n8n-nodes-base.googleCalendarTool", 1.3, [560, 520],
+             {"calendar": {"__rl": True, "mode": "id", "value": "primary"},
+              "start": "={{ $fromAI('start', 'ISO start') }}", "end": "={{ $fromAI('end', 'ISO end') }}",
+              "additionalFields": {"summary": "={{ $fromAI('title', 'meeting title') }}",
+                                   "attendees": ["={{ $fromAI('attendee_email', 'guest email') }}"]}},
+             {"googleCalendarOAuth2Api": "Google Calendar"}),
+        node("Reply in thread", "n8n-nodes-base.gmail", 2.1, [560, 300],
+             {"operation": "reply", "messageId": "={{ $('New email with meeting request').item.json.id }}",
+              "message": "={{ $json.output }}", "options": {}}, {"gmailOAuth2": "Gmail"}),
+    ]
+    c = merge(link("New email with meeting request", "Scheduling agent", "Reply in thread"),
+              {"Claude": {"ai_languageModel": [[{"node": "Scheduling agent", "type": "ai_languageModel", "index": 0}]]},
+               "Conversation memory": {"ai_memory": [[{"node": "Scheduling agent", "type": "ai_memory", "index": 0}]]},
+               "Check calendar": {"ai_tool": [[{"node": "Scheduling agent", "type": "ai_tool", "index": 0}]]},
+               "Book meeting": {"ai_tool": [[{"node": "Scheduling agent", "type": "ai_tool", "index": 0}]]}})
+    return workflow("Meeting scheduling agent (Gmail + Calendar)", n, c, ["agent", "ai"])
+
+
+def kpi_digest():
+    n = [
+        node("Every Monday 8am", "n8n-nodes-base.scheduleTrigger", 1.2, [0, 300],
+             {"rule": {"interval": [{"field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8}]}}),
+        node("Read Deals sheet", "n8n-nodes-base.googleSheets", 4.5, [220, 300],
+             {"documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+              "sheetName": {"__rl": True, "mode": "name", "value": "Deals"}, "options": {}},
+             {"googleSheetsOAuth2Api": "Google Sheets"}),
+        node("Compute weekly KPIs", "n8n-nodes-base.code", 2, [440, 300], {"jsCode": CODE["weekly_kpis"]}),
+        node("Write the digest", "@n8n/n8n-nodes-langchain.chainLlm", 1.5, [660, 300], {
+            "promptType": "define",
+            "text": "=You write a weekly pipeline digest for a sales leader. Use ONLY the numbers in this JSON; "
+                    "do not compute new ones. 3 bullets: what moved, the likely cause to check, one action. "
+                    "Max 120 words.\n\n{{ JSON.stringify($json) }}"}),
+        node("Claude", *ANTHROPIC, [660, 520], MODEL, {"anthropicApi": "Anthropic"}),
+        node("Email the digest", "n8n-nodes-base.gmail", 2.1, [880, 300],
+             {"sendTo": "you@example.com", "subject": "=Pipeline digest, week of {{ $('Compute weekly KPIs').item.json.week_start }}",
+              "emailType": "text", "message": "={{ $json.text }}", "options": {}}, {"gmailOAuth2": "Gmail"}),
+    ]
+    c = merge(link("Every Monday 8am", "Read Deals sheet", "Compute weekly KPIs", "Write the digest", "Email the digest"),
+              {"Claude": {"ai_languageModel": [[{"node": "Write the digest", "type": "ai_languageModel", "index": 0}]]}})
+    return workflow("Weekly KPI digest (Sheets → KPIs → AI summary → email)", n, c, ["reporting", "ai"])
+
+
+def supervisor():
+    n = [
+        node("Every hour", "n8n-nodes-base.scheduleTrigger", 1.2, [0, 300],
+             {"rule": {"interval": [{"field": "hours"}]}}),
+        node("Get recent executions", "n8n-nodes-base.n8n", 1, [220, 300],
+             {"resource": "execution", "returnAll": True, "filters": {}, "options": {"activeWorkflows": True}},
+             {"n8nApi": "n8n API"}),
+        node("Health metrics per workflow", "n8n-nodes-base.code", 2, [440, 300], {"jsCode": CODE["supervisor_metrics"]}),
+        node("Append to KPI log", "n8n-nodes-base.googleSheets", 4.5, [660, 200],
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+              "sheetName": {"__rl": True, "mode": "name", "value": "Automation KPIs"},
+              "columns": {"mappingMode": "autoMapInputData", "value": {}}},
+             {"googleSheetsOAuth2Api": "Google Sheets"}),
+        node("Any alert?", "n8n-nodes-base.if", 2.2, [660, 420], {"conditions": {
+            "options": {"caseSensitive": True, "typeValidation": "strict", "version": 2}, "combinator": "and",
+            "conditions": [{"leftValue": "={{ $json.alert }}", "rightValue": "",
+                            "operator": {"type": "string", "operation": "notEmpty", "singleValue": True}}]}}),
+        node("Alert owner", "n8n-nodes-base.gmail", 2.1, [880, 420],
+             {"sendTo": "you@example.com", "subject": "=Automation alert: {{ $json.workflow }}",
+              "emailType": "text", "message": "={{ $json.workflow }}: {{ $json.alert }} ({{ $json.runs }} runs, {{ $json.failed }} failed)",
+              "options": {}}, {"gmailOAuth2": "Gmail"}),
+    ]
+    c = merge(link("Every hour", "Get recent executions", "Health metrics per workflow"),
+              {"Health metrics per workflow": {"main": [[{"node": "Append to KPI log", "type": "main", "index": 0},
+                                                         {"node": "Any alert?", "type": "main", "index": 0}]]},
+               "Any alert?": {"main": [[{"node": "Alert owner", "type": "main", "index": 0}], []]}})
+    return workflow("Supervisor: KPIs and alerts for all automations", n, c, ["ops", "monitoring"])
+
+
+if __name__ == "__main__":
+    out = ROOT / "workflows"
+    out.mkdir(exist_ok=True)
+    for i, wf in enumerate([lead_intake(), meeting_agent(), kpi_digest(), supervisor()], 1):
+        slug = ["lead-intake-ai-followup", "meeting-scheduling-agent", "weekly-kpi-digest", "automation-supervisor"][i - 1]
+        (out / f"{i:02d}-{slug}.json").write_text(json.dumps(wf, indent=2, ensure_ascii=False) + "\n")
+        print("wrote", slug)

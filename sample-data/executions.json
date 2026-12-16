@@ -1,0 +1,1346 @@
+[
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T08:07:00Z",
+  "stoppedAt": "2026-12-15T08:07:12.608456Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T20:36:00Z",
+  "stoppedAt": "2026-12-15T20:36:21.617042Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T20:40:00Z",
+  "stoppedAt": "2026-12-15T20:40:26.749382Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T08:51:00Z",
+  "stoppedAt": "2026-12-15T08:51:13.834882Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T16:03:00Z",
+  "stoppedAt": "2026-12-15T16:03:20.992623Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T13:33:00Z",
+  "stoppedAt": "2026-12-15T13:33:13.012328Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T21:40:00Z",
+  "stoppedAt": "2026-12-15T21:40:28.516709Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T13:18:00Z",
+  "stoppedAt": "2026-12-15T13:18:23.428230Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T02:11:00Z",
+  "stoppedAt": "2026-12-15T02:11:29.149941Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T01:27:00Z",
+  "stoppedAt": "2026-12-15T01:27:10.620235Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T09:11:00Z",
+  "stoppedAt": "2026-12-15T09:11:24.376478Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T13:13:00Z",
+  "stoppedAt": "2026-12-15T13:13:28.421973Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T13:28:00Z",
+  "stoppedAt": "2026-12-15T13:28:21.538193Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T04:34:00Z",
+  "stoppedAt": "2026-12-15T04:34:11.949086Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T04:38:00Z",
+  "stoppedAt": "2026-12-15T04:38:15.159625Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T22:56:00Z",
+  "stoppedAt": "2026-12-15T22:56:22.532966Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T10:16:00Z",
+  "stoppedAt": "2026-12-15T10:16:26.669542Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T19:35:00Z",
+  "stoppedAt": "2026-12-15T19:35:21.701482Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T19:56:00Z",
+  "stoppedAt": "2026-12-15T19:56:16.735300Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T00:58:00Z",
+  "stoppedAt": "2026-12-15T00:58:29.819793Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T22:54:00Z",
+  "stoppedAt": "2026-12-15T22:54:23.972317Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T11:08:00Z",
+  "stoppedAt": "2026-12-15T11:08:28.093920Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T19:25:00Z",
+  "stoppedAt": "2026-12-15T19:25:23.110224Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T21:36:00Z",
+  "stoppedAt": "2026-12-15T21:36:21.470647Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T09:43:00Z",
+  "stoppedAt": "2026-12-15T09:43:19.640028Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T21:48:00Z",
+  "stoppedAt": "2026-12-15T21:48:11.770362Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T02:16:00Z",
+  "stoppedAt": "2026-12-15T02:16:13.015307Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T10:01:00Z",
+  "stoppedAt": "2026-12-15T10:01:18.303946Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T04:03:00Z",
+  "stoppedAt": "2026-12-15T04:03:22.290651Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T01:32:00Z",
+  "stoppedAt": "2026-12-15T01:32:21.727502Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T18:48:00Z",
+  "stoppedAt": "2026-12-15T18:48:29.612715Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T17:15:00Z",
+  "stoppedAt": "2026-12-15T17:15:10.720257Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T00:14:00Z",
+  "stoppedAt": "2026-12-15T00:14:21.995256Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T01:04:00Z",
+  "stoppedAt": "2026-12-15T01:04:29.428573Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T09:57:00Z",
+  "stoppedAt": "2026-12-15T09:57:13.123980Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T01:26:00Z",
+  "stoppedAt": "2026-12-15T01:26:16.796276Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T12:17:00Z",
+  "stoppedAt": "2026-12-15T12:17:27.933193Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T12:53:00Z",
+  "stoppedAt": "2026-12-15T12:53:27.397830Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "success",
+  "startedAt": "2026-12-15T13:10:00Z",
+  "stoppedAt": "2026-12-15T13:10:21.913005Z"
+ },
+ {
+  "workflowName": "CRM sync",
+  "status": "error",
+  "startedAt": "2026-12-15T19:05:00Z",
+  "stoppedAt": "2026-12-15T19:05:29.457667Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T17:18:00Z",
+  "stoppedAt": "2026-12-15T17:18:04.537162Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T08:06:00Z",
+  "stoppedAt": "2026-12-15T08:06:03.749783Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T08:48:00Z",
+  "stoppedAt": "2026-12-15T08:48:04.193722Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T00:23:00Z",
+  "stoppedAt": "2026-12-15T00:23:05.949824Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T10:44:00Z",
+  "stoppedAt": "2026-12-15T10:44:04.463192Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T21:34:00Z",
+  "stoppedAt": "2026-12-15T21:34:04.534131Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T11:20:00Z",
+  "stoppedAt": "2026-12-15T11:20:04.717126Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T12:02:00Z",
+  "stoppedAt": "2026-12-15T12:02:03.115698Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T16:42:00Z",
+  "stoppedAt": "2026-12-15T16:42:02.242307Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:04:00Z",
+  "stoppedAt": "2026-12-15T23:04:03.476659Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T21:26:00Z",
+  "stoppedAt": "2026-12-15T21:26:04.370688Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T10:55:00Z",
+  "stoppedAt": "2026-12-15T10:55:02.740984Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T12:36:00Z",
+  "stoppedAt": "2026-12-15T12:36:03.056549Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T12:52:00Z",
+  "stoppedAt": "2026-12-15T12:52:05.252227Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T19:25:00Z",
+  "stoppedAt": "2026-12-15T19:25:02.525683Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T17:04:00Z",
+  "stoppedAt": "2026-12-15T17:04:05.215231Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T08:08:00Z",
+  "stoppedAt": "2026-12-15T08:08:04.712254Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T22:10:00Z",
+  "stoppedAt": "2026-12-15T22:10:02.407367Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T10:59:00Z",
+  "stoppedAt": "2026-12-15T10:59:04.699710Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T07:39:00Z",
+  "stoppedAt": "2026-12-15T07:39:05.422141Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T05:46:00Z",
+  "stoppedAt": "2026-12-15T05:46:04.968280Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T07:26:00Z",
+  "stoppedAt": "2026-12-15T07:26:03.804409Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T07:40:00Z",
+  "stoppedAt": "2026-12-15T07:40:02.135636Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T06:30:00Z",
+  "stoppedAt": "2026-12-15T06:30:05.344820Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T19:37:00Z",
+  "stoppedAt": "2026-12-15T19:37:03.114369Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T21:54:00Z",
+  "stoppedAt": "2026-12-15T21:54:04.477328Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T20:07:00Z",
+  "stoppedAt": "2026-12-15T20:07:03.167772Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T09:15:00Z",
+  "stoppedAt": "2026-12-15T09:15:04.536718Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T09:54:00Z",
+  "stoppedAt": "2026-12-15T09:54:03.638088Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T14:06:00Z",
+  "stoppedAt": "2026-12-15T14:06:02.018647Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T21:15:00Z",
+  "stoppedAt": "2026-12-15T21:15:03.737409Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T07:34:00Z",
+  "stoppedAt": "2026-12-15T07:34:03.826685Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T22:37:00Z",
+  "stoppedAt": "2026-12-15T22:37:05.853464Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T18:33:00Z",
+  "stoppedAt": "2026-12-15T18:33:02.909865Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T02:19:00Z",
+  "stoppedAt": "2026-12-15T02:19:05.883857Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:05:00Z",
+  "stoppedAt": "2026-12-15T04:05:02.180307Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:40:00Z",
+  "stoppedAt": "2026-12-15T23:40:02.793874Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T14:40:00Z",
+  "stoppedAt": "2026-12-15T14:40:02.052578Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:07:00Z",
+  "stoppedAt": "2026-12-15T04:07:03.199552Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "error",
+  "startedAt": "2026-12-15T22:37:00Z",
+  "stoppedAt": "2026-12-15T22:37:04.147985Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T01:49:00Z",
+  "stoppedAt": "2026-12-15T01:49:04.448656Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T11:39:00Z",
+  "stoppedAt": "2026-12-15T11:39:05.887962Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T18:27:00Z",
+  "stoppedAt": "2026-12-15T18:27:05.129300Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T12:00:00Z",
+  "stoppedAt": "2026-12-15T12:00:02.488884Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:04:00Z",
+  "stoppedAt": "2026-12-15T04:04:05.166688Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:23:00Z",
+  "stoppedAt": "2026-12-15T04:23:02.030019Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T21:27:00Z",
+  "stoppedAt": "2026-12-15T21:27:03.601110Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T09:15:00Z",
+  "stoppedAt": "2026-12-15T09:15:04.472356Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T17:44:00Z",
+  "stoppedAt": "2026-12-15T17:44:03.891600Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T00:03:00Z",
+  "stoppedAt": "2026-12-15T00:03:05.100982Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T01:34:00Z",
+  "stoppedAt": "2026-12-15T01:34:02.273667Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T01:07:00Z",
+  "stoppedAt": "2026-12-15T01:07:02.344512Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T17:08:00Z",
+  "stoppedAt": "2026-12-15T17:08:02.628167Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T02:26:00Z",
+  "stoppedAt": "2026-12-15T02:26:04.587654Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T20:01:00Z",
+  "stoppedAt": "2026-12-15T20:01:03.059722Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T11:13:00Z",
+  "stoppedAt": "2026-12-15T11:13:02.510440Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T00:07:00Z",
+  "stoppedAt": "2026-12-15T00:07:03.520952Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T02:43:00Z",
+  "stoppedAt": "2026-12-15T02:43:02.171846Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T15:43:00Z",
+  "stoppedAt": "2026-12-15T15:43:05.130487Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T12:58:00Z",
+  "stoppedAt": "2026-12-15T12:58:02.173757Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T14:43:00Z",
+  "stoppedAt": "2026-12-15T14:43:04.509777Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:59:00Z",
+  "stoppedAt": "2026-12-15T23:59:05.801156Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T14:16:00Z",
+  "stoppedAt": "2026-12-15T14:16:02.980333Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T18:17:00Z",
+  "stoppedAt": "2026-12-15T18:17:04.359608Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T14:30:00Z",
+  "stoppedAt": "2026-12-15T14:30:02.521464Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T00:57:00Z",
+  "stoppedAt": "2026-12-15T00:57:03.496943Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T19:04:00Z",
+  "stoppedAt": "2026-12-15T19:04:03.048719Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T15:50:00Z",
+  "stoppedAt": "2026-12-15T15:50:05.756248Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T22:36:00Z",
+  "stoppedAt": "2026-12-15T22:36:04.120718Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T12:50:00Z",
+  "stoppedAt": "2026-12-15T12:50:04.934941Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T19:14:00Z",
+  "stoppedAt": "2026-12-15T19:14:05.246483Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T00:10:00Z",
+  "stoppedAt": "2026-12-15T00:10:02.943881Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T13:16:00Z",
+  "stoppedAt": "2026-12-15T13:16:02.367196Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T03:23:00Z",
+  "stoppedAt": "2026-12-15T03:23:03.503043Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T00:48:00Z",
+  "stoppedAt": "2026-12-15T00:48:05.409202Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T00:52:00Z",
+  "stoppedAt": "2026-12-15T00:52:04.694139Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:46:00Z",
+  "stoppedAt": "2026-12-15T23:46:04.316306Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T03:01:00Z",
+  "stoppedAt": "2026-12-15T03:01:05.069674Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T17:27:00Z",
+  "stoppedAt": "2026-12-15T17:27:02.953221Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T18:55:00Z",
+  "stoppedAt": "2026-12-15T18:55:05.738249Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T02:05:00Z",
+  "stoppedAt": "2026-12-15T02:05:05.477691Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T06:09:00Z",
+  "stoppedAt": "2026-12-15T06:09:02.968504Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T06:08:00Z",
+  "stoppedAt": "2026-12-15T06:08:03.816564Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:53:00Z",
+  "stoppedAt": "2026-12-15T23:53:03.574920Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T12:32:00Z",
+  "stoppedAt": "2026-12-15T12:32:05.755059Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T18:59:00Z",
+  "stoppedAt": "2026-12-15T18:59:02.333042Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T17:04:00Z",
+  "stoppedAt": "2026-12-15T17:04:05.717958Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T05:28:00Z",
+  "stoppedAt": "2026-12-15T05:28:04.273620Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T19:47:00Z",
+  "stoppedAt": "2026-12-15T19:47:04.068368Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T16:30:00Z",
+  "stoppedAt": "2026-12-15T16:30:03.604208Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T05:05:00Z",
+  "stoppedAt": "2026-12-15T05:05:03.991833Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T16:30:00Z",
+  "stoppedAt": "2026-12-15T16:30:04.069016Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T15:07:00Z",
+  "stoppedAt": "2026-12-15T15:07:05.432421Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:39:00Z",
+  "stoppedAt": "2026-12-15T04:39:02.796719Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T19:59:00Z",
+  "stoppedAt": "2026-12-15T19:59:05.739157Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:35:00Z",
+  "stoppedAt": "2026-12-15T23:35:05.118141Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T22:54:00Z",
+  "stoppedAt": "2026-12-15T22:54:03.652803Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T19:57:00Z",
+  "stoppedAt": "2026-12-15T19:57:03.068694Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T07:25:00Z",
+  "stoppedAt": "2026-12-15T07:25:03.072375Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T13:03:00Z",
+  "stoppedAt": "2026-12-15T13:03:04.279556Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T08:09:00Z",
+  "stoppedAt": "2026-12-15T08:09:05.096818Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:54:00Z",
+  "stoppedAt": "2026-12-15T04:54:04.790207Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:56:00Z",
+  "stoppedAt": "2026-12-15T23:56:03.872212Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T22:16:00Z",
+  "stoppedAt": "2026-12-15T22:16:03.925197Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T02:28:00Z",
+  "stoppedAt": "2026-12-15T02:28:03.601049Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T01:33:00Z",
+  "stoppedAt": "2026-12-15T01:33:02.918406Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T08:00:00Z",
+  "stoppedAt": "2026-12-15T08:00:05.109331Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T02:21:00Z",
+  "stoppedAt": "2026-12-15T02:21:05.415526Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T08:15:00Z",
+  "stoppedAt": "2026-12-15T08:15:05.103203Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:41:00Z",
+  "stoppedAt": "2026-12-15T04:41:04.818937Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T01:15:00Z",
+  "stoppedAt": "2026-12-15T01:15:03.020032Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T01:32:00Z",
+  "stoppedAt": "2026-12-15T01:32:03.693181Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T02:55:00Z",
+  "stoppedAt": "2026-12-15T02:55:03.056703Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T09:57:00Z",
+  "stoppedAt": "2026-12-15T09:57:03.809428Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T23:03:00Z",
+  "stoppedAt": "2026-12-15T23:03:02.117537Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T11:18:00Z",
+  "stoppedAt": "2026-12-15T11:18:03.943602Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T07:10:00Z",
+  "stoppedAt": "2026-12-15T07:10:04.969477Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T16:43:00Z",
+  "stoppedAt": "2026-12-15T16:43:04.177426Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T04:04:00Z",
+  "stoppedAt": "2026-12-15T04:04:02.304976Z"
+ },
+ {
+  "workflowName": "Lead intake",
+  "status": "success",
+  "startedAt": "2026-12-15T14:45:00Z",
+  "stoppedAt": "2026-12-15T14:45:05.548756Z"
+ },
+ {
+  "workflowName": "Weekly KPI digest",
+  "status": "success",
+  "startedAt": "2026-12-15T08:33:00Z",
+  "stoppedAt": "2026-12-15T08:33:50.445064Z"
+ },
+ {
+  "workflowName": "Weekly KPI digest",
+  "status": "success",
+  "startedAt": "2026-12-15T12:46:00Z",
+  "stoppedAt": "2026-12-15T12:46:30.395154Z"
+ },
+ {
+  "workflowName": "Weekly KPI digest",
+  "status": "success",
+  "startedAt": "2026-12-15T15:22:00Z",
+  "stoppedAt": "2026-12-15T15:22:41.156052Z"
+ },
+ {
+  "workflowName": "Weekly KPI digest",
+  "status": "success",
+  "startedAt": "2026-12-15T22:19:00Z",
+  "stoppedAt": "2026-12-15T22:19:46.107261Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T03:39:00Z",
+  "stoppedAt": "2026-12-15T03:42:39.198954Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:57:00Z",
+  "stoppedAt": "2026-12-15T22:59:33.852074Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:45:00Z",
+  "stoppedAt": "2026-12-15T22:47:07.823666Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T10:02:00Z",
+  "stoppedAt": "2026-12-15T10:04:39.958713Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T06:12:00Z",
+  "stoppedAt": "2026-12-15T06:15:04.529920Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T05:06:00Z",
+  "stoppedAt": "2026-12-15T05:09:28.487888Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:22:00Z",
+  "stoppedAt": "2026-12-15T22:23:31.232375Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T19:06:00Z",
+  "stoppedAt": "2026-12-15T19:08:04.729487Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:10:00Z",
+  "stoppedAt": "2026-12-15T22:12:38.238574Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:06:00Z",
+  "stoppedAt": "2026-12-15T22:08:27.355872Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T06:01:00Z",
+  "stoppedAt": "2026-12-15T06:02:31.113140Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T06:11:00Z",
+  "stoppedAt": "2026-12-15T06:13:36.470269Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T13:22:00Z",
+  "stoppedAt": "2026-12-15T13:23:54.876910Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T13:05:00Z",
+  "stoppedAt": "2026-12-15T13:06:35.478571Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T16:20:00Z",
+  "stoppedAt": "2026-12-15T16:21:52.079444Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T17:34:00Z",
+  "stoppedAt": "2026-12-15T17:36:04.929396Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T13:46:00Z",
+  "stoppedAt": "2026-12-15T13:49:16.373373Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T02:21:00Z",
+  "stoppedAt": "2026-12-15T02:24:22.032552Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T03:49:00Z",
+  "stoppedAt": "2026-12-15T03:51:43.517822Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T23:15:00Z",
+  "stoppedAt": "2026-12-15T23:18:11.847459Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T03:49:00Z",
+  "stoppedAt": "2026-12-15T03:50:43.375428Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T14:13:00Z",
+  "stoppedAt": "2026-12-15T14:15:13.677713Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T04:23:00Z",
+  "stoppedAt": "2026-12-15T04:24:36.970673Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T13:35:00Z",
+  "stoppedAt": "2026-12-15T13:37:36.707984Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T05:48:00Z",
+  "stoppedAt": "2026-12-15T05:49:45.311510Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T08:32:00Z",
+  "stoppedAt": "2026-12-15T08:33:58.952595Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T15:11:00Z",
+  "stoppedAt": "2026-12-15T15:14:37.398419Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T13:04:00Z",
+  "stoppedAt": "2026-12-15T13:07:30.924574Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T10:34:00Z",
+  "stoppedAt": "2026-12-15T10:37:41.546501Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T23:26:00Z",
+  "stoppedAt": "2026-12-15T23:29:29.355304Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:47:00Z",
+  "stoppedAt": "2026-12-15T22:49:45.204596Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "error",
+  "startedAt": "2026-12-15T21:38:00Z",
+  "stoppedAt": "2026-12-15T21:41:10.568473Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:35:00Z",
+  "stoppedAt": "2026-12-15T22:36:40.966181Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T21:20:00Z",
+  "stoppedAt": "2026-12-15T21:21:44.015463Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T18:04:00Z",
+  "stoppedAt": "2026-12-15T18:07:16.908416Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T22:02:00Z",
+  "stoppedAt": "2026-12-15T22:03:31.736039Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T09:40:00Z",
+  "stoppedAt": "2026-12-15T09:43:28.807555Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T04:37:00Z",
+  "stoppedAt": "2026-12-15T04:38:28.310291Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "error",
+  "startedAt": "2026-12-15T01:43:00Z",
+  "stoppedAt": "2026-12-15T01:45:47.751421Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T17:16:00Z",
+  "stoppedAt": "2026-12-15T17:18:35.832004Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T11:35:00Z",
+  "stoppedAt": "2026-12-15T11:38:25.576614Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T23:42:00Z",
+  "stoppedAt": "2026-12-15T23:43:27.077216Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T20:31:00Z",
+  "stoppedAt": "2026-12-15T20:32:20.094649Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T02:43:00Z",
+  "stoppedAt": "2026-12-15T02:45:06.538930Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T07:00:00Z",
+  "stoppedAt": "2026-12-15T07:03:24.218999Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T14:55:00Z",
+  "stoppedAt": "2026-12-15T14:56:48.133415Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T10:46:00Z",
+  "stoppedAt": "2026-12-15T10:47:21.405234Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T02:39:00Z",
+  "stoppedAt": "2026-12-15T02:42:00.875359Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T13:21:00Z",
+  "stoppedAt": "2026-12-15T13:23:59.891696Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T18:20:00Z",
+  "stoppedAt": "2026-12-15T18:21:46.258314Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T16:41:00Z",
+  "stoppedAt": "2026-12-15T16:43:24.660796Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T23:35:00Z",
+  "stoppedAt": "2026-12-15T23:36:42.088359Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T01:16:00Z",
+  "stoppedAt": "2026-12-15T01:18:10.039916Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T12:39:00Z",
+  "stoppedAt": "2026-12-15T12:41:09.229344Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T13:42:00Z",
+  "stoppedAt": "2026-12-15T13:43:15.405083Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T07:08:00Z",
+  "stoppedAt": "2026-12-15T07:10:10.444510Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T15:42:00Z",
+  "stoppedAt": "2026-12-15T15:43:38.863936Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T00:45:00Z",
+  "stoppedAt": "2026-12-15T00:47:15.562089Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T05:44:00Z",
+  "stoppedAt": "2026-12-15T05:45:35.888826Z"
+ },
+ {
+  "workflowName": "Meeting scheduling agent",
+  "status": "success",
+  "startedAt": "2026-12-15T20:46:00Z",
+  "stoppedAt": "2026-12-15T20:48:28.541272Z"
+ }
+]
