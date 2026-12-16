@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit + structural tests, workflows in sync with code/
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm test
+      - name: workflows/ must be the build of code/ (no hand edits, no stale JSON)
+        run: |
+          python3 build_workflows.py
+          git diff --exit-code -- workflows/
+
+  n8n:
+    name: Import and smoke-run in real n8n
+    runs-on: ubuntu-latest
+    needs: test
+    env:
+      N8N_VERSION: 2.50.14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-n8n-${{ env.N8N_VERSION }}
+      - name: Install n8n ${{ env.N8N_VERSION }} outside the repo
+        run: |
+          mkdir -p "$RUNNER_TEMP/n8n" && cd "$RUNNER_TEMP/n8n"
+          npm init -y > /dev/null
+          npm i "n8n@$N8N_VERSION" --no-audit --no-fund --loglevel=error
+      - name: Validate node types, versions and parameters against n8n
+        run: N8N_MODULES="$RUNNER_TEMP/n8n/node_modules" node scripts/validate-with-n8n.js
+      - name: Import all workflows and execute credential-free copies
+        run: N8N_BIN="$RUNNER_TEMP/n8n/node_modules/.bin/n8n" bash scripts/n8n-smoke.sh
+      - name: Upload the smoke report
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-run
+          path: docs/smoke-run.md

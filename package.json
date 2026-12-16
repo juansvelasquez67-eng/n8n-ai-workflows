@@ -1,6 +1,14 @@
 {
   "name": "n8n-ai-workflows",
   "private": true,
-  "scripts": { "build": "python3 build_workflows.py", "test": "node --test tests/*.test.js" },
-  "license": "MIT"
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "python3 build_workflows.py",
+    "validate:n8n": "node scripts/validate-with-n8n.js",
+    "smoke": "bash scripts/n8n-smoke.sh"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
 }
