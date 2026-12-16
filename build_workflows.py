@@ -91,7 +91,7 @@ def lead_intake():
                     "Do not invent prices, features or promises.\n\nName: {{ $json.name }}\nCompany: {{ $json.company }}\n"
                     "Message: {{ $json.message }}"}),
         node("Claude", *ANTHROPIC, [1100, 420], MODEL, {"anthropicApi": "Anthropic"}),
-        node("Create Gmail draft for review", "n8n-nodes-base.gmail", 2.1, [1320, 200],
+        node("Create Gmail draft for review", "n8n-nodes-base.gmail", 2.1, [1400, 200],
              {"resource": "draft", "subject": "=Re: your request, {{ $('Validate lead').item.json.name }}",
               "message": "={{ $json.text }}",
               "options": {"sendTo": "={{ $('Validate lead').item.json.email }}"}},
@@ -203,7 +203,7 @@ def kpi_digest():
                     "do not compute new ones. 3 bullets: what moved, the likely cause to check, one action. "
                     "Max 120 words.\n\n{{ JSON.stringify($json) }}"}),
         node("Claude", *ANTHROPIC, [660, 520], MODEL, {"anthropicApi": "Anthropic"}),
-        node("Email the digest", "n8n-nodes-base.gmail", 2.1, [880, 300],
+        node("Email the digest", "n8n-nodes-base.gmail", 2.1, [960, 300],
              {"sendTo": "you@example.com", "subject": "=Pipeline digest, week of {{ $('Compute weekly KPIs').item.json.week_start }}",
               "emailType": "text", "message": "={{ $json.text }}", "options": {}}, {"gmailOAuth2": "Gmail"}),
     ]
