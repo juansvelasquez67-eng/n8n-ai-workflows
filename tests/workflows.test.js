@@ -5,6 +5,26 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const dir = path.join(__dirname, '..', 'workflows');
+const all = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+
+test('workflow ids are unique and every errorWorkflow points to a shipped error workflow', () => {
+  const ids = new Map(all.map(w => [w.id, w]));
+  assert.equal(ids.size, all.length);
+  for (const w of all) {
+    if (!w.settings.errorWorkflow) continue;
+    const target = ids.get(w.settings.errorWorkflow);
+    assert.ok(target, `${w.name}: errorWorkflow ${w.settings.errorWorkflow} not found`);
+    assert.ok(target.nodes.some(n => n.type === 'n8n-nodes-base.errorTrigger'), `${target.name} has no Error Trigger`);
+  }
+});
+
+test('a tag name always has the same id across workflows (bulk import needs it)', () => {
+  const seen = {};
+  for (const w of all) for (const t of w.tags) {
+    assert.ok(t.id, `${w.name}: tag ${t.name} has no id`);
+    assert.equal(seen[t.name] ??= t.id, t.id);
+  }
+});
 for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
   const raw = fs.readFileSync(path.join(dir, file), 'utf8');
   const wf = JSON.parse(raw);

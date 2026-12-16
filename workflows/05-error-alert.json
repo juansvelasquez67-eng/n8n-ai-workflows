@@ -1,0 +1,133 @@
+{
+  "id": "877361c5afff5e33",
+  "name": "Error alert: every failed execution, logged and e-mailed",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f8c50ea0-ae22-5b49-8107-fa1bdab2ebd3",
+      "name": "When any workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Code node: turn n8n's Error Trigger payload into one alert row + e-mail text.\n// The Error Trigger fires once per failed production execution of any workflow whose\n// Settings -> Error workflow points here. Two payload shapes exist: a failed execution\n// ({ execution, workflow }) and a trigger that failed to start ({ trigger, workflow }).\nfunction formatError(data, { now = new Date() } = {}) {\n  const wf = data.workflow || {};\n  const exec = data.execution || {};\n  const err = exec.error || (data.trigger && data.trigger.error) || {};\n  const node = exec.lastNodeExecuted || (err.node && err.node.name) || '';\n  const message = String(err.message || 'unknown error').split('\\n')[0].slice(0, 300);\n  const kind = data.execution ? 'execution failed' : 'trigger failed';\n  return {\n    occurred_at: new Date(now).toISOString(),\n    workflow: wf.name || wf.id || 'unknown workflow',\n    workflow_id: wf.id || '',\n    kind,\n    node,\n    message,\n    execution_id: exec.id || '',\n    execution_url: exec.url || '',\n    retry_of: exec.retryOf || '',\n    subject: `n8n ${kind}: ${wf.name || wf.id || 'unknown workflow'}${node ? ` at \"${node}\"` : ''}`,\n    body: [\n      `Workflow: ${wf.name || ''} (${wf.id || 'no id'})`,\n      `What: ${kind}${node ? ` at node \"${node}\"` : ''}`,\n      `Error: ${message}`,\n      exec.url ? `Open the execution: ${exec.url}` : 'No execution was created (the trigger itself failed).',\n      exec.retryOf ? `This was a retry of execution ${exec.retryOf}.` : '',\n    ].filter(Boolean).join('\\n'),\n  };\n}\n\nif (typeof module !== 'undefined') module.exports = { formatError };\nif (typeof $input !== 'undefined') {\n  return $input.all().map(i => ({ json: formatError(i.json) }));\n}\n"
+      },
+      "id": "0edaa2d0-be5a-540e-a624-d7ddf107510b",
+      "name": "Format failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Errors"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "2aba14dc-f480-51d7-be31-5ca4ade11541",
+      "name": "Log to Errors sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        200
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "you@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {}
+      },
+      "id": "a9833d11-ea27-55b5-9490-3739c5970526",
+      "name": "Alert owner",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        440,
+        420
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When any workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Format failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format failure": {
+      "main": [
+        [
+          {
+            "node": "Log to Errors sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "id": "4f6a517c6e665d65",
+      "name": "ops"
+    },
+    {
+      "id": "3e485abc4d2d5c92",
+      "name": "monitoring"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

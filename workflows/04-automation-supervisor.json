@@ -1,4 +1,5 @@
 {
+  "id": "d7720577bf4659a6",
   "name": "Supervisor: KPIs and alerts for all automations",
   "nodes": [
     {
@@ -376,13 +377,16 @@
   },
   "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "errorWorkflow": "877361c5afff5e33"
   },
   "tags": [
     {
+      "id": "4f6a517c6e665d65",
       "name": "ops"
     },
     {
+      "id": "3e485abc4d2d5c92",
       "name": "monitoring"
     }
   ],

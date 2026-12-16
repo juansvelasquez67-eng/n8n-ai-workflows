@@ -156,3 +156,26 @@ test('free (transparent) and cancelled events do not block a slot', () => {
   ];
   assert.equal(decide({ action: 'book', slot: slot('2026-12-15T14:00:00-05:00'), proposed_slots: [], reply: 'ok' }, email, soft, { now: NOW }).decision, 'book');
 });
+
+// --- Error workflow (code/format_error.js) ---
+const { formatError } = require('../code/format_error.js');
+
+test('a failed execution becomes one alert with node, message and link', () => {
+  const r = formatError({
+    execution: { id: '231', url: 'https://n8n.example.com/execution/231', lastNodeExecuted: 'Log to Leads sheet',
+      error: { message: 'The caller does not have permission\nstack...' }, mode: 'webhook' },
+    workflow: { id: 'abc123', name: 'Lead intake' },
+  }, { now: new Date('2026-12-16T09:00:00Z') });
+  assert.equal(r.kind, 'execution failed');
+  assert.equal(r.node, 'Log to Leads sheet');
+  assert.equal(r.message, 'The caller does not have permission');
+  assert.equal(r.subject, 'n8n execution failed: Lead intake at "Log to Leads sheet"');
+  assert.match(r.body, /execution\/231/);
+});
+
+test('a trigger that failed to start is reported without an execution link', () => {
+  const r = formatError({ trigger: { error: { message: 'Gmail credentials expired' }, mode: 'trigger' }, workflow: { id: 'x', name: 'Meeting agent' } });
+  assert.equal(r.kind, 'trigger failed');
+  assert.equal(r.execution_url, '');
+  assert.match(r.body, /trigger itself failed/);
+});

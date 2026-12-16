@@ -36,9 +36,22 @@ def merge(*dicts):
     return out
 
 
-def workflow(name, nodes, connections, tags):
-    return {"name": name, "nodes": nodes, "connections": connections, "active": False,
-            "settings": {"executionOrder": "v1"}, "tags": [{"name": t} for t in tags],
+def stable_id(text):
+    """16-char id in n8n's format, stable across builds so re-imports update instead of duplicating."""
+    return uuid.uuid5(uuid.NAMESPACE_URL, "n8n-ai-workflows/" + text).hex[:16]
+
+
+ERROR_WORKFLOW_ID = stable_id("workflow/05-error-alert")
+
+
+def workflow(slug, name, nodes, connections, tags, error_workflow=True):
+    settings = {"executionOrder": "v1"}
+    if error_workflow:  # failures of this workflow trigger workflow 05
+        settings["errorWorkflow"] = ERROR_WORKFLOW_ID
+    # Tags carry ids: n8n's bulk import creates a tag once per batch only when ids match.
+    return {"id": stable_id("workflow/" + slug), "name": name, "nodes": nodes, "connections": connections,
+            "active": False, "settings": settings,
+            "tags": [{"id": stable_id("tag/" + t), "name": t} for t in tags],
             "meta": {"templateCredsSetupCompleted": False}}
 
 
@@ -94,7 +107,7 @@ def lead_intake():
                                       [{"node": "Log rejected lead", "type": "main", "index": 0}]]}},
               link("Skip known e-mails", "Log to Leads sheet", "Draft follow-up", "Create Gmail draft for review"),
               {"Claude": {"ai_languageModel": [[{"node": "Draft follow-up", "type": "ai_languageModel", "index": 0}]]}})
-    return workflow("Lead intake → validation → AI follow-up draft", n, c, ["lead-gen", "ai"])
+    return workflow("01-lead-intake-ai-followup", "Lead intake → validation → AI follow-up draft", n, c, ["lead-gen", "ai"])
 
 
 BOOKING_SCHEMA = {
@@ -172,7 +185,7 @@ def meeting_agent():
                "Check calendar": {"ai_tool": [[{"node": "Scheduling agent", "type": "ai_tool", "index": 0}]]},
                "Booking proposal format": {"ai_outputParser": [[{"node": "Scheduling agent", "type": "ai_outputParser",
                                                                   "index": 0}]]}})
-    return workflow("Meeting scheduling agent (Gmail + Calendar, validated booking)", n, c, ["agent", "ai"])
+    return workflow("02-meeting-scheduling-agent", "Meeting scheduling agent (Gmail + Calendar, validated booking)", n, c, ["agent", "ai"])
 
 
 def kpi_digest():
@@ -196,7 +209,7 @@ def kpi_digest():
     ]
     c = merge(link("Every Monday 8am", "Read Deals sheet", "Compute weekly KPIs", "Write the digest", "Email the digest"),
               {"Claude": {"ai_languageModel": [[{"node": "Write the digest", "type": "ai_languageModel", "index": 0}]]}})
-    return workflow("Weekly KPI digest (Sheets → KPIs → AI summary → email)", n, c, ["reporting", "ai"])
+    return workflow("03-weekly-kpi-digest", "Weekly KPI digest (Sheets → KPIs → AI summary → email)", n, c, ["reporting", "ai"])
 
 
 def supervisor():
@@ -253,13 +266,42 @@ def supervisor():
                                                          {"node": "New alert?", "type": "main", "index": 0}]]},
                "New alert?": {"main": [[{"node": "Alert owner", "type": "main", "index": 0}], []]}},
               link("Alert owner", "Record alert"))
-    return workflow("Supervisor: KPIs and alerts for all automations", n, c, ["ops", "monitoring"])
+    return workflow("04-automation-supervisor", "Supervisor: KPIs and alerts for all automations", n, c, ["ops", "monitoring"])
+
+
+def error_alert():
+    n = [
+        node("When any workflow fails", "n8n-nodes-base.errorTrigger", 1, [0, 300]),
+        node("Format failure", "n8n-nodes-base.code", 2, [220, 300], {"jsCode": CODE["format_error"]}),
+        node("Log to Errors sheet", "n8n-nodes-base.googleSheets", 4.5, [440, 200],
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
+              "sheetName": {"__rl": True, "mode": "name", "value": "Errors"},
+              "columns": {"mappingMode": "autoMapInputData", "value": {}}, "options": {}},
+             {"googleSheetsOAuth2Api": "Google Sheets"}),
+        node("Alert owner", "n8n-nodes-base.gmail", 2.1, [440, 420],
+             {"sendTo": "you@example.com", "subject": "={{ $json.subject }}", "emailType": "text",
+              "message": "={{ $json.body }}", "options": {}}, {"gmailOAuth2": "Gmail"}),
+    ]
+    c = merge(link("When any workflow fails", "Format failure"),
+              {"Format failure": {"main": [[{"node": "Log to Errors sheet", "type": "main", "index": 0},
+                                            {"node": "Alert owner", "type": "main", "index": 0}]]}})
+    # An error workflow must not point at itself.
+    return workflow("05-error-alert", "Error alert: every failed execution, logged and e-mailed", n, c,
+                    ["ops", "monitoring"], error_workflow=False)
+
+
+BUILDERS = {
+    "01-lead-intake-ai-followup": lead_intake,
+    "02-meeting-scheduling-agent": meeting_agent,
+    "03-weekly-kpi-digest": kpi_digest,
+    "04-automation-supervisor": supervisor,
+    "05-error-alert": error_alert,
+}
 
 
 if __name__ == "__main__":
     out = ROOT / "workflows"
     out.mkdir(exist_ok=True)
-    for i, wf in enumerate([lead_intake(), meeting_agent(), kpi_digest(), supervisor()], 1):
-        slug = ["lead-intake-ai-followup", "meeting-scheduling-agent", "weekly-kpi-digest", "automation-supervisor"][i - 1]
-        (out / f"{i:02d}-{slug}.json").write_text(json.dumps(wf, indent=2, ensure_ascii=False) + "\n")
+    for slug, build in BUILDERS.items():
+        (out / f"{slug}.json").write_text(json.dumps(build(), indent=2, ensure_ascii=False) + "\n")
         print("wrote", slug)
