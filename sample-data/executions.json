@@ -1,1346 +1,2018 @@
 [
  {
-  "workflowName": "CRM sync",
+  "id": "1000",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T08:07:00Z",
-  "stoppedAt": "2026-12-15T08:07:12.608456Z"
+  "stoppedAt": "2026-12-15T08:07:12.608456Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1001",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T20:36:00Z",
-  "stoppedAt": "2026-12-15T20:36:21.617042Z"
+  "stoppedAt": "2026-12-15T20:36:21.617042Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1002",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T20:40:00Z",
-  "stoppedAt": "2026-12-15T20:40:26.749382Z"
+  "stoppedAt": "2026-12-15T20:40:26.749382Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1003",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T08:51:00Z",
-  "stoppedAt": "2026-12-15T08:51:13.834882Z"
+  "stoppedAt": "2026-12-15T08:51:13.834882Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1004",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T16:03:00Z",
-  "stoppedAt": "2026-12-15T16:03:20.992623Z"
+  "stoppedAt": "2026-12-15T16:03:20.992623Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1005",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:33:00Z",
-  "stoppedAt": "2026-12-15T13:33:13.012328Z"
+  "stoppedAt": "2026-12-15T13:33:13.012328Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1006",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T21:40:00Z",
-  "stoppedAt": "2026-12-15T21:40:28.516709Z"
+  "stoppedAt": "2026-12-15T21:40:28.516709Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1007",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:18:00Z",
-  "stoppedAt": "2026-12-15T13:18:23.428230Z"
+  "stoppedAt": "2026-12-15T13:18:23.428230Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1008",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T02:11:00Z",
-  "stoppedAt": "2026-12-15T02:11:29.149941Z"
+  "stoppedAt": "2026-12-15T02:11:29.149941Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1009",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T01:27:00Z",
-  "stoppedAt": "2026-12-15T01:27:10.620235Z"
+  "stoppedAt": "2026-12-15T01:27:10.620235Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1010",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T09:11:00Z",
-  "stoppedAt": "2026-12-15T09:11:24.376478Z"
+  "stoppedAt": "2026-12-15T09:11:24.376478Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1011",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:13:00Z",
-  "stoppedAt": "2026-12-15T13:13:28.421973Z"
+  "stoppedAt": "2026-12-15T13:13:28.421973Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1012",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:28:00Z",
-  "stoppedAt": "2026-12-15T13:28:21.538193Z"
+  "stoppedAt": "2026-12-15T13:28:21.538193Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1013",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T04:34:00Z",
-  "stoppedAt": "2026-12-15T04:34:11.949086Z"
+  "stoppedAt": "2026-12-15T04:34:11.949086Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1014",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T04:38:00Z",
-  "stoppedAt": "2026-12-15T04:38:15.159625Z"
+  "stoppedAt": "2026-12-15T04:38:15.159625Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1015",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:56:00Z",
-  "stoppedAt": "2026-12-15T22:56:22.532966Z"
+  "stoppedAt": "2026-12-15T22:56:22.532966Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1016",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T10:16:00Z",
-  "stoppedAt": "2026-12-15T10:16:26.669542Z"
+  "stoppedAt": "2026-12-15T10:16:26.669542Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1017",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T19:35:00Z",
-  "stoppedAt": "2026-12-15T19:35:21.701482Z"
+  "stoppedAt": "2026-12-15T19:35:21.701482Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1018",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T19:56:00Z",
-  "stoppedAt": "2026-12-15T19:56:16.735300Z"
+  "stoppedAt": "2026-12-15T19:56:16.735300Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1019",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T00:58:00Z",
-  "stoppedAt": "2026-12-15T00:58:29.819793Z"
+  "stoppedAt": "2026-12-15T00:58:29.819793Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1020",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:54:00Z",
-  "stoppedAt": "2026-12-15T22:54:23.972317Z"
+  "stoppedAt": "2026-12-15T22:54:23.972317Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1021",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T11:08:00Z",
-  "stoppedAt": "2026-12-15T11:08:28.093920Z"
+  "stoppedAt": "2026-12-15T11:08:28.093920Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1022",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T19:25:00Z",
-  "stoppedAt": "2026-12-15T19:25:23.110224Z"
+  "stoppedAt": "2026-12-15T19:25:23.110224Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1023",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T21:36:00Z",
-  "stoppedAt": "2026-12-15T21:36:21.470647Z"
+  "stoppedAt": "2026-12-15T21:36:21.470647Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1024",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T09:43:00Z",
-  "stoppedAt": "2026-12-15T09:43:19.640028Z"
+  "stoppedAt": "2026-12-15T09:43:19.640028Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1025",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T21:48:00Z",
-  "stoppedAt": "2026-12-15T21:48:11.770362Z"
+  "stoppedAt": "2026-12-15T21:48:11.770362Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1026",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T02:16:00Z",
-  "stoppedAt": "2026-12-15T02:16:13.015307Z"
+  "stoppedAt": "2026-12-15T02:16:13.015307Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1027",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T10:01:00Z",
-  "stoppedAt": "2026-12-15T10:01:18.303946Z"
+  "stoppedAt": "2026-12-15T10:01:18.303946Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1028",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T04:03:00Z",
-  "stoppedAt": "2026-12-15T04:03:22.290651Z"
+  "stoppedAt": "2026-12-15T04:03:22.290651Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1029",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T01:32:00Z",
-  "stoppedAt": "2026-12-15T01:32:21.727502Z"
+  "stoppedAt": "2026-12-15T01:32:21.727502Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1030",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T18:48:00Z",
-  "stoppedAt": "2026-12-15T18:48:29.612715Z"
+  "stoppedAt": "2026-12-15T18:48:29.612715Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1031",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T17:15:00Z",
-  "stoppedAt": "2026-12-15T17:15:10.720257Z"
+  "stoppedAt": "2026-12-15T17:15:10.720257Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1032",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T00:14:00Z",
-  "stoppedAt": "2026-12-15T00:14:21.995256Z"
+  "stoppedAt": "2026-12-15T00:14:21.995256Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1033",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T01:04:00Z",
-  "stoppedAt": "2026-12-15T01:04:29.428573Z"
+  "stoppedAt": "2026-12-15T01:04:29.428573Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1034",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T09:57:00Z",
-  "stoppedAt": "2026-12-15T09:57:13.123980Z"
+  "stoppedAt": "2026-12-15T09:57:13.123980Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1035",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T01:26:00Z",
-  "stoppedAt": "2026-12-15T01:26:16.796276Z"
+  "stoppedAt": "2026-12-15T01:26:16.796276Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1036",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T12:17:00Z",
-  "stoppedAt": "2026-12-15T12:17:27.933193Z"
+  "stoppedAt": "2026-12-15T12:17:27.933193Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1037",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T12:53:00Z",
-  "stoppedAt": "2026-12-15T12:53:27.397830Z"
+  "stoppedAt": "2026-12-15T12:53:27.397830Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1038",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:10:00Z",
-  "stoppedAt": "2026-12-15T13:10:21.913005Z"
+  "stoppedAt": "2026-12-15T13:10:21.913005Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "CRM sync",
+  "id": "1039",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T19:05:00Z",
-  "stoppedAt": "2026-12-15T19:05:29.457667Z"
+  "stoppedAt": "2026-12-15T19:05:29.457667Z",
+  "workflowId": "wf001Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1040",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T17:18:00Z",
-  "stoppedAt": "2026-12-15T17:18:04.537162Z"
+  "stoppedAt": "2026-12-15T17:18:04.537162Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1041",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T08:06:00Z",
-  "stoppedAt": "2026-12-15T08:06:03.749783Z"
+  "stoppedAt": "2026-12-15T08:06:03.749783Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1042",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T08:48:00Z",
-  "stoppedAt": "2026-12-15T08:48:04.193722Z"
+  "stoppedAt": "2026-12-15T08:48:04.193722Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1043",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T00:23:00Z",
-  "stoppedAt": "2026-12-15T00:23:05.949824Z"
+  "stoppedAt": "2026-12-15T00:23:05.949824Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1044",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T10:44:00Z",
-  "stoppedAt": "2026-12-15T10:44:04.463192Z"
+  "stoppedAt": "2026-12-15T10:44:04.463192Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1045",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T21:34:00Z",
-  "stoppedAt": "2026-12-15T21:34:04.534131Z"
+  "stoppedAt": "2026-12-15T21:34:04.534131Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1046",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T11:20:00Z",
-  "stoppedAt": "2026-12-15T11:20:04.717126Z"
+  "stoppedAt": "2026-12-15T11:20:04.717126Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1047",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T12:02:00Z",
-  "stoppedAt": "2026-12-15T12:02:03.115698Z"
+  "stoppedAt": "2026-12-15T12:02:03.115698Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1048",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T16:42:00Z",
-  "stoppedAt": "2026-12-15T16:42:02.242307Z"
+  "stoppedAt": "2026-12-15T16:42:02.242307Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1049",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:04:00Z",
-  "stoppedAt": "2026-12-15T23:04:03.476659Z"
+  "stoppedAt": "2026-12-15T23:04:03.476659Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1050",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T21:26:00Z",
-  "stoppedAt": "2026-12-15T21:26:04.370688Z"
+  "stoppedAt": "2026-12-15T21:26:04.370688Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1051",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T10:55:00Z",
-  "stoppedAt": "2026-12-15T10:55:02.740984Z"
+  "stoppedAt": "2026-12-15T10:55:02.740984Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1052",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T12:36:00Z",
-  "stoppedAt": "2026-12-15T12:36:03.056549Z"
+  "stoppedAt": "2026-12-15T12:36:03.056549Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1053",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T12:52:00Z",
-  "stoppedAt": "2026-12-15T12:52:05.252227Z"
+  "stoppedAt": "2026-12-15T12:52:05.252227Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1054",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T19:25:00Z",
-  "stoppedAt": "2026-12-15T19:25:02.525683Z"
+  "stoppedAt": "2026-12-15T19:25:02.525683Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1055",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T17:04:00Z",
-  "stoppedAt": "2026-12-15T17:04:05.215231Z"
+  "stoppedAt": "2026-12-15T17:04:05.215231Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1056",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T08:08:00Z",
-  "stoppedAt": "2026-12-15T08:08:04.712254Z"
+  "stoppedAt": "2026-12-15T08:08:04.712254Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1057",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T22:10:00Z",
-  "stoppedAt": "2026-12-15T22:10:02.407367Z"
+  "stoppedAt": "2026-12-15T22:10:02.407367Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1058",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T10:59:00Z",
-  "stoppedAt": "2026-12-15T10:59:04.699710Z"
+  "stoppedAt": "2026-12-15T10:59:04.699710Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1059",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T07:39:00Z",
-  "stoppedAt": "2026-12-15T07:39:05.422141Z"
+  "stoppedAt": "2026-12-15T07:39:05.422141Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1060",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T05:46:00Z",
-  "stoppedAt": "2026-12-15T05:46:04.968280Z"
+  "stoppedAt": "2026-12-15T05:46:04.968280Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1061",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T07:26:00Z",
-  "stoppedAt": "2026-12-15T07:26:03.804409Z"
+  "stoppedAt": "2026-12-15T07:26:03.804409Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1062",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T07:40:00Z",
-  "stoppedAt": "2026-12-15T07:40:02.135636Z"
+  "stoppedAt": "2026-12-15T07:40:02.135636Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1063",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T06:30:00Z",
-  "stoppedAt": "2026-12-15T06:30:05.344820Z"
+  "stoppedAt": "2026-12-15T06:30:05.344820Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1064",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T19:37:00Z",
-  "stoppedAt": "2026-12-15T19:37:03.114369Z"
+  "stoppedAt": "2026-12-15T19:37:03.114369Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1065",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T21:54:00Z",
-  "stoppedAt": "2026-12-15T21:54:04.477328Z"
+  "stoppedAt": "2026-12-15T21:54:04.477328Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1066",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T20:07:00Z",
-  "stoppedAt": "2026-12-15T20:07:03.167772Z"
+  "stoppedAt": "2026-12-15T20:07:03.167772Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1067",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T09:15:00Z",
-  "stoppedAt": "2026-12-15T09:15:04.536718Z"
+  "stoppedAt": "2026-12-15T09:15:04.536718Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1068",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T09:54:00Z",
-  "stoppedAt": "2026-12-15T09:54:03.638088Z"
+  "stoppedAt": "2026-12-15T09:54:03.638088Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1069",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T14:06:00Z",
-  "stoppedAt": "2026-12-15T14:06:02.018647Z"
+  "stoppedAt": "2026-12-15T14:06:02.018647Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1070",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T21:15:00Z",
-  "stoppedAt": "2026-12-15T21:15:03.737409Z"
+  "stoppedAt": "2026-12-15T21:15:03.737409Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1071",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T07:34:00Z",
-  "stoppedAt": "2026-12-15T07:34:03.826685Z"
+  "stoppedAt": "2026-12-15T07:34:03.826685Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1072",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T22:37:00Z",
-  "stoppedAt": "2026-12-15T22:37:05.853464Z"
+  "stoppedAt": "2026-12-15T22:37:05.853464Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1073",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T18:33:00Z",
-  "stoppedAt": "2026-12-15T18:33:02.909865Z"
+  "stoppedAt": "2026-12-15T18:33:02.909865Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1074",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T02:19:00Z",
-  "stoppedAt": "2026-12-15T02:19:05.883857Z"
+  "stoppedAt": "2026-12-15T02:19:05.883857Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1075",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:05:00Z",
-  "stoppedAt": "2026-12-15T04:05:02.180307Z"
+  "stoppedAt": "2026-12-15T04:05:02.180307Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1076",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:40:00Z",
-  "stoppedAt": "2026-12-15T23:40:02.793874Z"
+  "stoppedAt": "2026-12-15T23:40:02.793874Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1077",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T14:40:00Z",
-  "stoppedAt": "2026-12-15T14:40:02.052578Z"
+  "stoppedAt": "2026-12-15T14:40:02.052578Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1078",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:07:00Z",
-  "stoppedAt": "2026-12-15T04:07:03.199552Z"
+  "stoppedAt": "2026-12-15T04:07:03.199552Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1079",
+  "finished": false,
+  "mode": "webhook",
   "status": "error",
   "startedAt": "2026-12-15T22:37:00Z",
-  "stoppedAt": "2026-12-15T22:37:04.147985Z"
+  "stoppedAt": "2026-12-15T22:37:04.147985Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1080",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T01:49:00Z",
-  "stoppedAt": "2026-12-15T01:49:04.448656Z"
+  "stoppedAt": "2026-12-15T01:49:04.448656Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1081",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T11:39:00Z",
-  "stoppedAt": "2026-12-15T11:39:05.887962Z"
+  "stoppedAt": "2026-12-15T11:39:05.887962Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1082",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T18:27:00Z",
-  "stoppedAt": "2026-12-15T18:27:05.129300Z"
+  "stoppedAt": "2026-12-15T18:27:05.129300Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1083",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T12:00:00Z",
-  "stoppedAt": "2026-12-15T12:00:02.488884Z"
+  "stoppedAt": "2026-12-15T12:00:02.488884Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1084",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:04:00Z",
-  "stoppedAt": "2026-12-15T04:04:05.166688Z"
+  "stoppedAt": "2026-12-15T04:04:05.166688Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1085",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:23:00Z",
-  "stoppedAt": "2026-12-15T04:23:02.030019Z"
+  "stoppedAt": "2026-12-15T04:23:02.030019Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1086",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T21:27:00Z",
-  "stoppedAt": "2026-12-15T21:27:03.601110Z"
+  "stoppedAt": "2026-12-15T21:27:03.601110Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1087",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T09:15:00Z",
-  "stoppedAt": "2026-12-15T09:15:04.472356Z"
+  "stoppedAt": "2026-12-15T09:15:04.472356Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1088",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T17:44:00Z",
-  "stoppedAt": "2026-12-15T17:44:03.891600Z"
+  "stoppedAt": "2026-12-15T17:44:03.891600Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1089",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T00:03:00Z",
-  "stoppedAt": "2026-12-15T00:03:05.100982Z"
+  "stoppedAt": "2026-12-15T00:03:05.100982Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1090",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T01:34:00Z",
-  "stoppedAt": "2026-12-15T01:34:02.273667Z"
+  "stoppedAt": "2026-12-15T01:34:02.273667Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1091",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T01:07:00Z",
-  "stoppedAt": "2026-12-15T01:07:02.344512Z"
+  "stoppedAt": "2026-12-15T01:07:02.344512Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1092",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T17:08:00Z",
-  "stoppedAt": "2026-12-15T17:08:02.628167Z"
+  "stoppedAt": "2026-12-15T17:08:02.628167Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1093",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T02:26:00Z",
-  "stoppedAt": "2026-12-15T02:26:04.587654Z"
+  "stoppedAt": "2026-12-15T02:26:04.587654Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1094",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T20:01:00Z",
-  "stoppedAt": "2026-12-15T20:01:03.059722Z"
+  "stoppedAt": "2026-12-15T20:01:03.059722Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1095",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T11:13:00Z",
-  "stoppedAt": "2026-12-15T11:13:02.510440Z"
+  "stoppedAt": "2026-12-15T11:13:02.510440Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1096",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T00:07:00Z",
-  "stoppedAt": "2026-12-15T00:07:03.520952Z"
+  "stoppedAt": "2026-12-15T00:07:03.520952Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1097",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T02:43:00Z",
-  "stoppedAt": "2026-12-15T02:43:02.171846Z"
+  "stoppedAt": "2026-12-15T02:43:02.171846Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1098",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T15:43:00Z",
-  "stoppedAt": "2026-12-15T15:43:05.130487Z"
+  "stoppedAt": "2026-12-15T15:43:05.130487Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1099",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T12:58:00Z",
-  "stoppedAt": "2026-12-15T12:58:02.173757Z"
+  "stoppedAt": "2026-12-15T12:58:02.173757Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1100",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T14:43:00Z",
-  "stoppedAt": "2026-12-15T14:43:04.509777Z"
+  "stoppedAt": "2026-12-15T14:43:04.509777Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1101",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:59:00Z",
-  "stoppedAt": "2026-12-15T23:59:05.801156Z"
+  "stoppedAt": "2026-12-15T23:59:05.801156Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1102",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T14:16:00Z",
-  "stoppedAt": "2026-12-15T14:16:02.980333Z"
+  "stoppedAt": "2026-12-15T14:16:02.980333Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1103",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T18:17:00Z",
-  "stoppedAt": "2026-12-15T18:17:04.359608Z"
+  "stoppedAt": "2026-12-15T18:17:04.359608Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1104",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T14:30:00Z",
-  "stoppedAt": "2026-12-15T14:30:02.521464Z"
+  "stoppedAt": "2026-12-15T14:30:02.521464Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1105",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T00:57:00Z",
-  "stoppedAt": "2026-12-15T00:57:03.496943Z"
+  "stoppedAt": "2026-12-15T00:57:03.496943Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1106",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T19:04:00Z",
-  "stoppedAt": "2026-12-15T19:04:03.048719Z"
+  "stoppedAt": "2026-12-15T19:04:03.048719Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1107",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T15:50:00Z",
-  "stoppedAt": "2026-12-15T15:50:05.756248Z"
+  "stoppedAt": "2026-12-15T15:50:05.756248Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1108",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T22:36:00Z",
-  "stoppedAt": "2026-12-15T22:36:04.120718Z"
+  "stoppedAt": "2026-12-15T22:36:04.120718Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1109",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T12:50:00Z",
-  "stoppedAt": "2026-12-15T12:50:04.934941Z"
+  "stoppedAt": "2026-12-15T12:50:04.934941Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1110",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T19:14:00Z",
-  "stoppedAt": "2026-12-15T19:14:05.246483Z"
+  "stoppedAt": "2026-12-15T19:14:05.246483Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1111",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T00:10:00Z",
-  "stoppedAt": "2026-12-15T00:10:02.943881Z"
+  "stoppedAt": "2026-12-15T00:10:02.943881Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1112",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T13:16:00Z",
-  "stoppedAt": "2026-12-15T13:16:02.367196Z"
+  "stoppedAt": "2026-12-15T13:16:02.367196Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1113",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T03:23:00Z",
-  "stoppedAt": "2026-12-15T03:23:03.503043Z"
+  "stoppedAt": "2026-12-15T03:23:03.503043Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1114",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T00:48:00Z",
-  "stoppedAt": "2026-12-15T00:48:05.409202Z"
+  "stoppedAt": "2026-12-15T00:48:05.409202Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1115",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T00:52:00Z",
-  "stoppedAt": "2026-12-15T00:52:04.694139Z"
+  "stoppedAt": "2026-12-15T00:52:04.694139Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1116",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:46:00Z",
-  "stoppedAt": "2026-12-15T23:46:04.316306Z"
+  "stoppedAt": "2026-12-15T23:46:04.316306Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1117",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T03:01:00Z",
-  "stoppedAt": "2026-12-15T03:01:05.069674Z"
+  "stoppedAt": "2026-12-15T03:01:05.069674Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1118",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T17:27:00Z",
-  "stoppedAt": "2026-12-15T17:27:02.953221Z"
+  "stoppedAt": "2026-12-15T17:27:02.953221Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1119",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T18:55:00Z",
-  "stoppedAt": "2026-12-15T18:55:05.738249Z"
+  "stoppedAt": "2026-12-15T18:55:05.738249Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1120",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T02:05:00Z",
-  "stoppedAt": "2026-12-15T02:05:05.477691Z"
+  "stoppedAt": "2026-12-15T02:05:05.477691Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1121",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T06:09:00Z",
-  "stoppedAt": "2026-12-15T06:09:02.968504Z"
+  "stoppedAt": "2026-12-15T06:09:02.968504Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1122",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T06:08:00Z",
-  "stoppedAt": "2026-12-15T06:08:03.816564Z"
+  "stoppedAt": "2026-12-15T06:08:03.816564Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1123",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:53:00Z",
-  "stoppedAt": "2026-12-15T23:53:03.574920Z"
+  "stoppedAt": "2026-12-15T23:53:03.574920Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1124",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T12:32:00Z",
-  "stoppedAt": "2026-12-15T12:32:05.755059Z"
+  "stoppedAt": "2026-12-15T12:32:05.755059Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1125",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T18:59:00Z",
-  "stoppedAt": "2026-12-15T18:59:02.333042Z"
+  "stoppedAt": "2026-12-15T18:59:02.333042Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1126",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T17:04:00Z",
-  "stoppedAt": "2026-12-15T17:04:05.717958Z"
+  "stoppedAt": "2026-12-15T17:04:05.717958Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1127",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T05:28:00Z",
-  "stoppedAt": "2026-12-15T05:28:04.273620Z"
+  "stoppedAt": "2026-12-15T05:28:04.273620Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1128",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T19:47:00Z",
-  "stoppedAt": "2026-12-15T19:47:04.068368Z"
+  "stoppedAt": "2026-12-15T19:47:04.068368Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1129",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T16:30:00Z",
-  "stoppedAt": "2026-12-15T16:30:03.604208Z"
+  "stoppedAt": "2026-12-15T16:30:03.604208Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1130",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T05:05:00Z",
-  "stoppedAt": "2026-12-15T05:05:03.991833Z"
+  "stoppedAt": "2026-12-15T05:05:03.991833Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1131",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T16:30:00Z",
-  "stoppedAt": "2026-12-15T16:30:04.069016Z"
+  "stoppedAt": "2026-12-15T16:30:04.069016Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1132",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T15:07:00Z",
-  "stoppedAt": "2026-12-15T15:07:05.432421Z"
+  "stoppedAt": "2026-12-15T15:07:05.432421Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1133",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:39:00Z",
-  "stoppedAt": "2026-12-15T04:39:02.796719Z"
+  "stoppedAt": "2026-12-15T04:39:02.796719Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1134",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T19:59:00Z",
-  "stoppedAt": "2026-12-15T19:59:05.739157Z"
+  "stoppedAt": "2026-12-15T19:59:05.739157Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1135",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:35:00Z",
-  "stoppedAt": "2026-12-15T23:35:05.118141Z"
+  "stoppedAt": "2026-12-15T23:35:05.118141Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1136",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T22:54:00Z",
-  "stoppedAt": "2026-12-15T22:54:03.652803Z"
+  "stoppedAt": "2026-12-15T22:54:03.652803Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1137",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T19:57:00Z",
-  "stoppedAt": "2026-12-15T19:57:03.068694Z"
+  "stoppedAt": "2026-12-15T19:57:03.068694Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1138",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T07:25:00Z",
-  "stoppedAt": "2026-12-15T07:25:03.072375Z"
+  "stoppedAt": "2026-12-15T07:25:03.072375Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1139",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T13:03:00Z",
-  "stoppedAt": "2026-12-15T13:03:04.279556Z"
+  "stoppedAt": "2026-12-15T13:03:04.279556Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1140",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T08:09:00Z",
-  "stoppedAt": "2026-12-15T08:09:05.096818Z"
+  "stoppedAt": "2026-12-15T08:09:05.096818Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1141",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:54:00Z",
-  "stoppedAt": "2026-12-15T04:54:04.790207Z"
+  "stoppedAt": "2026-12-15T04:54:04.790207Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1142",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:56:00Z",
-  "stoppedAt": "2026-12-15T23:56:03.872212Z"
+  "stoppedAt": "2026-12-15T23:56:03.872212Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1143",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T22:16:00Z",
-  "stoppedAt": "2026-12-15T22:16:03.925197Z"
+  "stoppedAt": "2026-12-15T22:16:03.925197Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1144",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T02:28:00Z",
-  "stoppedAt": "2026-12-15T02:28:03.601049Z"
+  "stoppedAt": "2026-12-15T02:28:03.601049Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1145",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T01:33:00Z",
-  "stoppedAt": "2026-12-15T01:33:02.918406Z"
+  "stoppedAt": "2026-12-15T01:33:02.918406Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1146",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T08:00:00Z",
-  "stoppedAt": "2026-12-15T08:00:05.109331Z"
+  "stoppedAt": "2026-12-15T08:00:05.109331Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1147",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T02:21:00Z",
-  "stoppedAt": "2026-12-15T02:21:05.415526Z"
+  "stoppedAt": "2026-12-15T02:21:05.415526Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1148",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T08:15:00Z",
-  "stoppedAt": "2026-12-15T08:15:05.103203Z"
+  "stoppedAt": "2026-12-15T08:15:05.103203Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1149",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:41:00Z",
-  "stoppedAt": "2026-12-15T04:41:04.818937Z"
+  "stoppedAt": "2026-12-15T04:41:04.818937Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1150",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T01:15:00Z",
-  "stoppedAt": "2026-12-15T01:15:03.020032Z"
+  "stoppedAt": "2026-12-15T01:15:03.020032Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1151",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T01:32:00Z",
-  "stoppedAt": "2026-12-15T01:32:03.693181Z"
+  "stoppedAt": "2026-12-15T01:32:03.693181Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1152",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T02:55:00Z",
-  "stoppedAt": "2026-12-15T02:55:03.056703Z"
+  "stoppedAt": "2026-12-15T02:55:03.056703Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1153",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T09:57:00Z",
-  "stoppedAt": "2026-12-15T09:57:03.809428Z"
+  "stoppedAt": "2026-12-15T09:57:03.809428Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1154",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T23:03:00Z",
-  "stoppedAt": "2026-12-15T23:03:02.117537Z"
+  "stoppedAt": "2026-12-15T23:03:02.117537Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1155",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T11:18:00Z",
-  "stoppedAt": "2026-12-15T11:18:03.943602Z"
+  "stoppedAt": "2026-12-15T11:18:03.943602Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1156",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T07:10:00Z",
-  "stoppedAt": "2026-12-15T07:10:04.969477Z"
+  "stoppedAt": "2026-12-15T07:10:04.969477Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1157",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T16:43:00Z",
-  "stoppedAt": "2026-12-15T16:43:04.177426Z"
+  "stoppedAt": "2026-12-15T16:43:04.177426Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1158",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T04:04:00Z",
-  "stoppedAt": "2026-12-15T04:04:02.304976Z"
+  "stoppedAt": "2026-12-15T04:04:02.304976Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Lead intake",
+  "id": "1159",
+  "finished": true,
+  "mode": "webhook",
   "status": "success",
   "startedAt": "2026-12-15T14:45:00Z",
-  "stoppedAt": "2026-12-15T14:45:05.548756Z"
+  "stoppedAt": "2026-12-15T14:45:05.548756Z",
+  "workflowId": "wf002Synthetic"
  },
  {
-  "workflowName": "Weekly KPI digest",
+  "id": "1160",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T08:33:00Z",
-  "stoppedAt": "2026-12-15T08:33:50.445064Z"
+  "stoppedAt": "2026-12-15T08:33:50.445064Z",
+  "workflowId": "wf003Synthetic"
  },
  {
-  "workflowName": "Weekly KPI digest",
+  "id": "1161",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T12:46:00Z",
-  "stoppedAt": "2026-12-15T12:46:30.395154Z"
+  "stoppedAt": "2026-12-15T12:46:30.395154Z",
+  "workflowId": "wf003Synthetic"
  },
  {
-  "workflowName": "Weekly KPI digest",
+  "id": "1162",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T15:22:00Z",
-  "stoppedAt": "2026-12-15T15:22:41.156052Z"
+  "stoppedAt": "2026-12-15T15:22:41.156052Z",
+  "workflowId": "wf003Synthetic"
  },
  {
-  "workflowName": "Weekly KPI digest",
+  "id": "1163",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:19:00Z",
-  "stoppedAt": "2026-12-15T22:19:46.107261Z"
+  "stoppedAt": "2026-12-15T22:19:46.107261Z",
+  "workflowId": "wf003Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1164",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T03:39:00Z",
-  "stoppedAt": "2026-12-15T03:42:39.198954Z"
+  "stoppedAt": "2026-12-15T03:42:39.198954Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1165",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:57:00Z",
-  "stoppedAt": "2026-12-15T22:59:33.852074Z"
+  "stoppedAt": "2026-12-15T22:59:33.852074Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1166",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:45:00Z",
-  "stoppedAt": "2026-12-15T22:47:07.823666Z"
+  "stoppedAt": "2026-12-15T22:47:07.823666Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1167",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T10:02:00Z",
-  "stoppedAt": "2026-12-15T10:04:39.958713Z"
+  "stoppedAt": "2026-12-15T10:04:39.958713Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1168",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T06:12:00Z",
-  "stoppedAt": "2026-12-15T06:15:04.529920Z"
+  "stoppedAt": "2026-12-15T06:15:04.529920Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1169",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T05:06:00Z",
-  "stoppedAt": "2026-12-15T05:09:28.487888Z"
+  "stoppedAt": "2026-12-15T05:09:28.487888Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1170",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:22:00Z",
-  "stoppedAt": "2026-12-15T22:23:31.232375Z"
+  "stoppedAt": "2026-12-15T22:23:31.232375Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1171",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T19:06:00Z",
-  "stoppedAt": "2026-12-15T19:08:04.729487Z"
+  "stoppedAt": "2026-12-15T19:08:04.729487Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1172",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:10:00Z",
-  "stoppedAt": "2026-12-15T22:12:38.238574Z"
+  "stoppedAt": "2026-12-15T22:12:38.238574Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1173",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:06:00Z",
-  "stoppedAt": "2026-12-15T22:08:27.355872Z"
+  "stoppedAt": "2026-12-15T22:08:27.355872Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1174",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T06:01:00Z",
-  "stoppedAt": "2026-12-15T06:02:31.113140Z"
+  "stoppedAt": "2026-12-15T06:02:31.113140Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1175",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T06:11:00Z",
-  "stoppedAt": "2026-12-15T06:13:36.470269Z"
+  "stoppedAt": "2026-12-15T06:13:36.470269Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1176",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:22:00Z",
-  "stoppedAt": "2026-12-15T13:23:54.876910Z"
+  "stoppedAt": "2026-12-15T13:23:54.876910Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1177",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:05:00Z",
-  "stoppedAt": "2026-12-15T13:06:35.478571Z"
+  "stoppedAt": "2026-12-15T13:06:35.478571Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1178",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T16:20:00Z",
-  "stoppedAt": "2026-12-15T16:21:52.079444Z"
+  "stoppedAt": "2026-12-15T16:21:52.079444Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1179",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T17:34:00Z",
-  "stoppedAt": "2026-12-15T17:36:04.929396Z"
+  "stoppedAt": "2026-12-15T17:36:04.929396Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1180",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:46:00Z",
-  "stoppedAt": "2026-12-15T13:49:16.373373Z"
+  "stoppedAt": "2026-12-15T13:49:16.373373Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1181",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T02:21:00Z",
-  "stoppedAt": "2026-12-15T02:24:22.032552Z"
+  "stoppedAt": "2026-12-15T02:24:22.032552Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1182",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T03:49:00Z",
-  "stoppedAt": "2026-12-15T03:51:43.517822Z"
+  "stoppedAt": "2026-12-15T03:51:43.517822Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1183",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T23:15:00Z",
-  "stoppedAt": "2026-12-15T23:18:11.847459Z"
+  "stoppedAt": "2026-12-15T23:18:11.847459Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1184",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T03:49:00Z",
-  "stoppedAt": "2026-12-15T03:50:43.375428Z"
+  "stoppedAt": "2026-12-15T03:50:43.375428Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1185",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T14:13:00Z",
-  "stoppedAt": "2026-12-15T14:15:13.677713Z"
+  "stoppedAt": "2026-12-15T14:15:13.677713Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1186",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T04:23:00Z",
-  "stoppedAt": "2026-12-15T04:24:36.970673Z"
+  "stoppedAt": "2026-12-15T04:24:36.970673Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1187",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:35:00Z",
-  "stoppedAt": "2026-12-15T13:37:36.707984Z"
+  "stoppedAt": "2026-12-15T13:37:36.707984Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1188",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T05:48:00Z",
-  "stoppedAt": "2026-12-15T05:49:45.311510Z"
+  "stoppedAt": "2026-12-15T05:49:45.311510Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1189",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T08:32:00Z",
-  "stoppedAt": "2026-12-15T08:33:58.952595Z"
+  "stoppedAt": "2026-12-15T08:33:58.952595Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1190",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T15:11:00Z",
-  "stoppedAt": "2026-12-15T15:14:37.398419Z"
+  "stoppedAt": "2026-12-15T15:14:37.398419Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1191",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:04:00Z",
-  "stoppedAt": "2026-12-15T13:07:30.924574Z"
+  "stoppedAt": "2026-12-15T13:07:30.924574Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1192",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T10:34:00Z",
-  "stoppedAt": "2026-12-15T10:37:41.546501Z"
+  "stoppedAt": "2026-12-15T10:37:41.546501Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1193",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T23:26:00Z",
-  "stoppedAt": "2026-12-15T23:29:29.355304Z"
+  "stoppedAt": "2026-12-15T23:29:29.355304Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1194",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:47:00Z",
-  "stoppedAt": "2026-12-15T22:49:45.204596Z"
+  "stoppedAt": "2026-12-15T22:49:45.204596Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1195",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T21:38:00Z",
-  "stoppedAt": "2026-12-15T21:41:10.568473Z"
+  "stoppedAt": "2026-12-15T21:41:10.568473Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1196",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:35:00Z",
-  "stoppedAt": "2026-12-15T22:36:40.966181Z"
+  "stoppedAt": "2026-12-15T22:36:40.966181Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1197",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T21:20:00Z",
-  "stoppedAt": "2026-12-15T21:21:44.015463Z"
+  "stoppedAt": "2026-12-15T21:21:44.015463Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1198",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T18:04:00Z",
-  "stoppedAt": "2026-12-15T18:07:16.908416Z"
+  "stoppedAt": "2026-12-15T18:07:16.908416Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1199",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T22:02:00Z",
-  "stoppedAt": "2026-12-15T22:03:31.736039Z"
+  "stoppedAt": "2026-12-15T22:03:31.736039Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1200",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T09:40:00Z",
-  "stoppedAt": "2026-12-15T09:43:28.807555Z"
+  "stoppedAt": "2026-12-15T09:43:28.807555Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1201",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T04:37:00Z",
-  "stoppedAt": "2026-12-15T04:38:28.310291Z"
+  "stoppedAt": "2026-12-15T04:38:28.310291Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1202",
+  "finished": false,
+  "mode": "trigger",
   "status": "error",
   "startedAt": "2026-12-15T01:43:00Z",
-  "stoppedAt": "2026-12-15T01:45:47.751421Z"
+  "stoppedAt": "2026-12-15T01:45:47.751421Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1203",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T17:16:00Z",
-  "stoppedAt": "2026-12-15T17:18:35.832004Z"
+  "stoppedAt": "2026-12-15T17:18:35.832004Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1204",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T11:35:00Z",
-  "stoppedAt": "2026-12-15T11:38:25.576614Z"
+  "stoppedAt": "2026-12-15T11:38:25.576614Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1205",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T23:42:00Z",
-  "stoppedAt": "2026-12-15T23:43:27.077216Z"
+  "stoppedAt": "2026-12-15T23:43:27.077216Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1206",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T20:31:00Z",
-  "stoppedAt": "2026-12-15T20:32:20.094649Z"
+  "stoppedAt": "2026-12-15T20:32:20.094649Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1207",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T02:43:00Z",
-  "stoppedAt": "2026-12-15T02:45:06.538930Z"
+  "stoppedAt": "2026-12-15T02:45:06.538930Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1208",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T07:00:00Z",
-  "stoppedAt": "2026-12-15T07:03:24.218999Z"
+  "stoppedAt": "2026-12-15T07:03:24.218999Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1209",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T14:55:00Z",
-  "stoppedAt": "2026-12-15T14:56:48.133415Z"
+  "stoppedAt": "2026-12-15T14:56:48.133415Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1210",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T10:46:00Z",
-  "stoppedAt": "2026-12-15T10:47:21.405234Z"
+  "stoppedAt": "2026-12-15T10:47:21.405234Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1211",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T02:39:00Z",
-  "stoppedAt": "2026-12-15T02:42:00.875359Z"
+  "stoppedAt": "2026-12-15T02:42:00.875359Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1212",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:21:00Z",
-  "stoppedAt": "2026-12-15T13:23:59.891696Z"
+  "stoppedAt": "2026-12-15T13:23:59.891696Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1213",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T18:20:00Z",
-  "stoppedAt": "2026-12-15T18:21:46.258314Z"
+  "stoppedAt": "2026-12-15T18:21:46.258314Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1214",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T16:41:00Z",
-  "stoppedAt": "2026-12-15T16:43:24.660796Z"
+  "stoppedAt": "2026-12-15T16:43:24.660796Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1215",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T23:35:00Z",
-  "stoppedAt": "2026-12-15T23:36:42.088359Z"
+  "stoppedAt": "2026-12-15T23:36:42.088359Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1216",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T01:16:00Z",
-  "stoppedAt": "2026-12-15T01:18:10.039916Z"
+  "stoppedAt": "2026-12-15T01:18:10.039916Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1217",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T12:39:00Z",
-  "stoppedAt": "2026-12-15T12:41:09.229344Z"
+  "stoppedAt": "2026-12-15T12:41:09.229344Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1218",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T13:42:00Z",
-  "stoppedAt": "2026-12-15T13:43:15.405083Z"
+  "stoppedAt": "2026-12-15T13:43:15.405083Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1219",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T07:08:00Z",
-  "stoppedAt": "2026-12-15T07:10:10.444510Z"
+  "stoppedAt": "2026-12-15T07:10:10.444510Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1220",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T15:42:00Z",
-  "stoppedAt": "2026-12-15T15:43:38.863936Z"
+  "stoppedAt": "2026-12-15T15:43:38.863936Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1221",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T00:45:00Z",
-  "stoppedAt": "2026-12-15T00:47:15.562089Z"
+  "stoppedAt": "2026-12-15T00:47:15.562089Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1222",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T05:44:00Z",
-  "stoppedAt": "2026-12-15T05:45:35.888826Z"
+  "stoppedAt": "2026-12-15T05:45:35.888826Z",
+  "workflowId": "wf004Synthetic"
  },
  {
-  "workflowName": "Meeting scheduling agent",
+  "id": "1223",
+  "finished": true,
+  "mode": "trigger",
   "status": "success",
   "startedAt": "2026-12-15T20:46:00Z",
-  "stoppedAt": "2026-12-15T20:48:28.541272Z"
+  "stoppedAt": "2026-12-15T20:48:28.541272Z",
+  "workflowId": "wf004Synthetic"
  }
 ]

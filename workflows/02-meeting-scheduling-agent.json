@@ -91,7 +91,7 @@
         "calendar": {
           "__rl": true,
           "mode": "id",
-          "value": "primary"
+          "value": "you@example.com"
         },
         "returnAll": true,
         "timeMin": "={{ $fromAI('start', 'ISO start of the window') }}",
@@ -117,7 +117,7 @@
         "calendar": {
           "__rl": true,
           "mode": "id",
-          "value": "primary"
+          "value": "you@example.com"
         },
         "start": "={{ $fromAI('start', 'ISO start') }}",
         "end": "={{ $fromAI('end', 'ISO end') }}",

@@ -1,0 +1,22 @@
+[
+ {
+  "id": "wf001Synthetic",
+  "name": "CRM sync",
+  "active": true
+ },
+ {
+  "id": "wf002Synthetic",
+  "name": "Lead intake",
+  "active": true
+ },
+ {
+  "id": "wf003Synthetic",
+  "name": "Weekly KPI digest",
+  "active": true
+ },
+ {
+  "id": "wf004Synthetic",
+  "name": "Meeting scheduling agent",
+  "active": true
+ }
+]

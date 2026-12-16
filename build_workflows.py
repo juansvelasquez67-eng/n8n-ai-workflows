@@ -42,6 +42,9 @@ def workflow(name, nodes, connections, tags):
             "meta": {"templateCredsSetupCompleted": False}}
 
 
+# Placeholders you replace after import (the shapes pass n8n's own field validation).
+SHEET_URL = "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit"
+CALENDAR = {"__rl": True, "mode": "id", "value": "you@example.com"}  # Google Calendar ids are e-mail addresses
 ANTHROPIC = ("@n8n/n8n-nodes-langchain.lmChatAnthropic", 1.3)
 # No sampling options: current Claude models reject non-default temperature/top_p/top_k.
 MODEL = {"model": {"__rl": True, "mode": "id", "value": "claude-haiku-5-5"}, "options": {}}
@@ -57,7 +60,7 @@ def lead_intake():
             "conditions": [{"leftValue": "={{ $json.valid }}", "rightValue": True,
                             "operator": {"type": "boolean", "operation": "true", "singleValue": True}}]}}),
         node("Log to Leads sheet", "n8n-nodes-base.googleSheets", 4.5, [660, 200],
-             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
               "sheetName": {"__rl": True, "mode": "name", "value": "Leads"},
               "columns": {"mappingMode": "autoMapInputData", "value": {}}},
              {"googleSheetsOAuth2Api": "Google Sheets"}),
@@ -74,7 +77,7 @@ def lead_intake():
               "options": {"sendTo": "={{ $('Validate lead').item.json.email }}"}},
              {"gmailOAuth2": "Gmail"}),
         node("Log rejected lead", "n8n-nodes-base.googleSheets", 4.5, [660, 420],
-             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
               "sheetName": {"__rl": True, "mode": "name", "value": "Rejected"},
               "columns": {"mappingMode": "autoMapInputData", "value": {}}},
              {"googleSheetsOAuth2Api": "Google Sheets"}),
@@ -106,12 +109,12 @@ def meeting_agent():
         node("Conversation memory", "@n8n/n8n-nodes-langchain.memoryBufferWindow", 1.3, [280, 520],
              {"sessionIdType": "customKey", "sessionKey": "={{ $json.threadId }}", "contextWindowLength": 6}),
         node("Check calendar", "n8n-nodes-base.googleCalendarTool", 1.3, [420, 520],
-             {"operation": "getAll", "calendar": {"__rl": True, "mode": "id", "value": "primary"},
+             {"operation": "getAll", "calendar": CALENDAR,
               "returnAll": True, "timeMin": "={{ $fromAI('start', 'ISO start of the window') }}",
               "timeMax": "={{ $fromAI('end', 'ISO end of the window') }}"},
              {"googleCalendarOAuth2Api": "Google Calendar"}),
         node("Book meeting", "n8n-nodes-base.googleCalendarTool", 1.3, [560, 520],
-             {"calendar": {"__rl": True, "mode": "id", "value": "primary"},
+             {"calendar": CALENDAR,
               "start": "={{ $fromAI('start', 'ISO start') }}", "end": "={{ $fromAI('end', 'ISO end') }}",
               "additionalFields": {"summary": "={{ $fromAI('title', 'meeting title') }}",
                                    "attendees": ["={{ $fromAI('attendee_email', 'guest email') }}"]}},
@@ -133,7 +136,7 @@ def kpi_digest():
         node("Every Monday 8am", "n8n-nodes-base.scheduleTrigger", 1.2, [0, 300],
              {"rule": {"interval": [{"field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8}]}}),
         node("Read Deals sheet", "n8n-nodes-base.googleSheets", 4.5, [220, 300],
-             {"documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+             {"documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
               "sheetName": {"__rl": True, "mode": "name", "value": "Deals"}, "options": {}},
              {"googleSheetsOAuth2Api": "Google Sheets"}),
         node("Compute weekly KPIs", "n8n-nodes-base.code", 2, [440, 300], {"jsCode": CODE["weekly_kpis"]}),
@@ -156,28 +159,56 @@ def supervisor():
     n = [
         node("Every hour", "n8n-nodes-base.scheduleTrigger", 1.2, [0, 300],
              {"rule": {"interval": [{"field": "hours"}]}}),
-        node("Get recent executions", "n8n-nodes-base.n8n", 1, [220, 300],
-             {"resource": "execution", "returnAll": True, "filters": {}, "options": {"activeWorkflows": True}},
+        # Executions only carry workflowId, so names come from GET /workflows.
+        node("Get workflows", "n8n-nodes-base.n8n", 1, [220, 300],
+             {"resource": "workflow", "operation": "getAll", "returnAll": True, "filters": {}},
              {"n8nApi": "n8n API"}),
-        node("Health metrics per workflow", "n8n-nodes-base.code", 2, [440, 300], {"jsCode": CODE["supervisor_metrics"]}),
-        node("Append to KPI log", "n8n-nodes-base.googleSheets", 4.5, [660, 200],
-             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": "YOUR_SHEET_URL"},
+        # Newest first, up to 250 (API maximum per call); the Code node keeps only the last hour.
+        dict(node("Get recent executions", "n8n-nodes-base.n8n", 1, [440, 300],
+                  {"resource": "execution", "operation": "getAll", "returnAll": False, "limit": 250,
+                   "filters": {}, "options": {}},
+                  {"n8nApi": "n8n API"}), executeOnce=True),
+        dict(node("Read alert log", "n8n-nodes-base.googleSheets", 4.5, [660, 300],
+                  {"documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
+                   "sheetName": {"__rl": True, "mode": "name", "value": "Alert log"}, "options": {}},
+                  {"googleSheetsOAuth2Api": "Google Sheets"}), executeOnce=True, alwaysOutputData=True),
+        node("Health metrics per workflow", "n8n-nodes-base.code", 2, [880, 300], {"jsCode": CODE["supervisor_metrics"]}),
+        node("Append to KPI log", "n8n-nodes-base.googleSheets", 4.5, [1100, 200],
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
               "sheetName": {"__rl": True, "mode": "name", "value": "Automation KPIs"},
-              "columns": {"mappingMode": "autoMapInputData", "value": {}}},
+              "columns": {"mappingMode": "autoMapInputData", "value": {}}, "options": {}},
              {"googleSheetsOAuth2Api": "Google Sheets"}),
-        node("Any alert?", "n8n-nodes-base.if", 2.2, [660, 420], {"conditions": {
+        node("New alert?", "n8n-nodes-base.if", 2.2, [1100, 420], {"conditions": {
             "options": {"caseSensitive": True, "typeValidation": "strict", "version": 2}, "combinator": "and",
-            "conditions": [{"leftValue": "={{ $json.alert }}", "rightValue": "",
-                            "operator": {"type": "string", "operation": "notEmpty", "singleValue": True}}]}}),
-        node("Alert owner", "n8n-nodes-base.gmail", 2.1, [880, 420],
+            "conditions": [{"leftValue": "={{ $json.notify }}", "rightValue": True,
+                            "operator": {"type": "boolean", "operation": "true", "singleValue": True}}]}, "options": {}}),
+        node("Alert owner", "n8n-nodes-base.gmail", 2.1, [1320, 420],
              {"sendTo": "you@example.com", "subject": "=Automation alert: {{ $json.workflow }}",
-              "emailType": "text", "message": "={{ $json.workflow }}: {{ $json.alert }} ({{ $json.runs }} runs, {{ $json.failed }} failed)",
+              "emailType": "text",
+              "message": "={{ $json.workflow }}: {{ $json.alert }} ({{ $json.runs }} runs, {{ $json.failed }} failed "
+                         "in the last {{ $json.window_minutes }} min). Repeats are muted for 6 h.",
               "options": {}}, {"gmailOAuth2": "Gmail"}),
+        node("Record alert", "n8n-nodes-base.googleSheets", 4.5, [1540, 420],
+             {"operation": "append", "documentId": {"__rl": True, "mode": "url", "value": SHEET_URL},
+              "sheetName": {"__rl": True, "mode": "name", "value": "Alert log"},
+              "columns": {"mappingMode": "defineBelow", "value": {
+                  "workflow_id": "={{ $('New alert?').item.json.workflow_id }}",
+                  "workflow": "={{ $('New alert?').item.json.workflow }}",
+                  "alert_kinds": "={{ $('New alert?').item.json.alert_kinds }}",
+                  "alert": "={{ $('New alert?').item.json.alert }}",
+                  "alerted_at": "={{ $('New alert?').item.json.checked_at }}"},
+                  "matchingColumns": [], "schema": [
+                      {"id": c, "displayName": c, "required": False, "defaultMatch": False, "display": True,
+                       "type": "string", "canBeUsedToMatch": True}
+                      for c in ["workflow_id", "workflow", "alert_kinds", "alert", "alerted_at"]]},
+              "options": {}},
+             {"googleSheetsOAuth2Api": "Google Sheets"}),
     ]
-    c = merge(link("Every hour", "Get recent executions", "Health metrics per workflow"),
+    c = merge(link("Every hour", "Get workflows", "Get recent executions", "Read alert log", "Health metrics per workflow"),
               {"Health metrics per workflow": {"main": [[{"node": "Append to KPI log", "type": "main", "index": 0},
-                                                         {"node": "Any alert?", "type": "main", "index": 0}]]},
-               "Any alert?": {"main": [[{"node": "Alert owner", "type": "main", "index": 0}], []]}})
+                                                         {"node": "New alert?", "type": "main", "index": 0}]]},
+               "New alert?": {"main": [[{"node": "Alert owner", "type": "main", "index": 0}], []]}},
+              link("Alert owner", "Record alert"))
     return workflow("Supervisor: KPIs and alerts for all automations", n, c, ["ops", "monitoring"])
 
 

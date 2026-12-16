@@ -3,9 +3,12 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { validateLead } = require('../code/validate_lead.js');
 const { weeklyKpis, weekKey } = require('../code/weekly_kpis.js');
-const { supervise } = require('../code/supervisor_metrics.js');
+const { supervise, suppressRepeats } = require('../code/supervisor_metrics.js');
 const deals = require('../sample-data/deals.json');
 const executions = require('../sample-data/executions.json');
+const workflows = require('../sample-data/workflows.json');
+const names = Object.fromEntries(workflows.map(w => [w.id, w.name]));
+const END_OF_DAY = new Date('2026-12-16T00:00:00Z');
 
 test('valid lead is normalized', () => {
   const r = validateLead({ email: ' Ana@NovaHealth.example ', name: ' Ana   Rivera ', company: 'Nova Health' });
@@ -37,10 +40,56 @@ test('weekly KPIs report the last full week and its change', () => {
   assert.equal(k.change_pct.new_leads, 0.5);
 });
 
-test('supervisor flags the failing workflow first', () => {
-  const r = supervise(executions);
+test('supervisor flags the failing workflow first (24 h window, names resolved from GET /workflows)', () => {
+  const r = supervise(executions, { now: END_OF_DAY, windowMinutes: 24 * 60, names });
   assert.equal(r[0].workflow, 'CRM sync');
+  assert.equal(r[0].workflow_id, 'wf001Synthetic');
   assert.match(r[0].alert, /failure rate/);
+  assert.equal(r[0].alert_kinds, 'failure_rate');
   const ok = r.find(x => x.workflow === 'Weekly KPI digest');
   assert.equal(ok.alert, '');
+});
+
+test('supervisor only counts executions inside the window', () => {
+  const all = supervise(executions, { now: END_OF_DAY, windowMinutes: 24 * 60, names });
+  const lastHour = supervise(executions, { now: END_OF_DAY, names });
+  const total = rows => rows.reduce((s, x) => s + x.runs, 0);
+  const expected = executions.filter(e => new Date(e.startedAt) >= new Date('2026-12-15T23:00:00Z')).length;
+  assert.equal(total(all), executions.length);
+  assert.equal(total(lastHour), expected);
+  assert.ok(expected > 0 && expected < executions.length);
+});
+
+test('supervisor ignores running executions and falls back to the id without a name', () => {
+  const now = new Date('2026-12-16T10:00:00Z');
+  const r = supervise([
+    { workflowId: 'x1', status: 'running', startedAt: '2026-12-16T09:59:00Z' },
+    { workflowId: 'x1', status: 'crashed', startedAt: '2026-12-16T09:30:00Z', stoppedAt: '2026-12-16T09:30:05Z' },
+  ], { now });
+  assert.equal(r.length, 1);
+  assert.equal(r[0].workflow, 'x1');
+  assert.equal(r[0].runs, 1);
+  assert.equal(r[0].failed, 1);
+});
+
+test('repeated alerts are suppressed during the cooldown, new kinds still notify', () => {
+  const now = new Date('2026-12-16T10:00:00Z');
+  const rows = [
+    { workflow_id: 'a', alert: 'failure rate 25.0%', alert_kinds: 'failure_rate' },
+    { workflow_id: 'b', alert: 'failure rate 20.0%; p90 duration 300s', alert_kinds: 'failure_rate,p90' },
+    { workflow_id: 'c', alert: 'failure rate 50.0%', alert_kinds: 'failure_rate' },
+    { workflow_id: 'd', alert: '', alert_kinds: '' },
+  ];
+  const log = [
+    { workflow_id: 'a', alert_kinds: 'failure_rate', alerted_at: '2026-12-16T07:00:00Z' }, // 3 h ago: suppress
+    { workflow_id: 'b', alert_kinds: 'failure_rate', alerted_at: '2026-12-16T09:00:00Z' }, // p90 is new: notify
+    { workflow_id: 'c', alert_kinds: 'failure_rate', alerted_at: '2026-12-15T22:00:00Z' }, // 12 h ago: notify again
+  ];
+  const out = Object.fromEntries(suppressRepeats(rows, log, { now }).map(r => [r.workflow_id, r.notify]));
+  assert.deepEqual(out, { a: false, b: true, c: true, d: false });
+});
+
+test('an empty alert log (first run) notifies every alert', () => {
+  const r = suppressRepeats([{ workflow_id: 'a', alert_kinds: 'p90' }], [{}]);
+  assert.equal(r[0].notify, true);
 });
