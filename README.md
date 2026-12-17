@@ -4,7 +4,7 @@
 
 **Five importable n8n workflows that put AI to work on everyday GTM and ops tasks. The business logic is unit-tested outside n8n, and CI imports and runs every workflow in a real n8n.**
 
-**▶ Watch the 3-minute demo:** the workflows running in n8n, with real Claude outputs (including a prompt-injection email the scheduling agent refuses).
+**▶ Watch the demo (2:48):** the workflows running in n8n, with real Claude outputs (including a prompt-injection email the scheduling agent refuses).
 
 [![Demo video: 5 AI workflows in n8n](docs/img/demo-video.jpg)](https://youtu.be/_kMD--xtgCQ)
 
@@ -98,3 +98,5 @@ See [docs/how-to-extend.md](docs/how-to-extend.md) for adding a workflow.
 ## About
 
 Built by Juan Sebastián Velásquez, a data analyst focused on AI automation and RevOps. MIT license.
+
+Built with Claude Code as a pair programmer: I set the requirements, business rules and acceptance tests, and reviewed every change.
