@@ -4,6 +4,10 @@
 
 **Five importable n8n workflows that put AI to work on everyday GTM and ops tasks. The business logic is unit-tested outside n8n, and CI imports and runs every workflow in a real n8n.**
 
+**▶ Watch the 3-minute demo:** the workflows running in n8n, with real Claude outputs (including a prompt-injection email the scheduling agent refuses).
+
+[![Demo video: 5 AI workflows in n8n](docs/img/demo-video.jpg)](https://youtu.be/_kMD--xtgCQ)
+
 ![Meeting scheduling agent on the n8n canvas](docs/img/canvas-02-meeting-scheduling-agent.png)
 
 | # | Workflow | What it automates | Nodes |
